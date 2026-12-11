@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fieldpick",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "fieldpick.com", "custom_domain": true },
+    { "pattern": "www.fieldpick.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "fieldpick", "database_id": "6190c8a3-1526-4341-bdc9-21657a6663a2", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "fieldpick-files" }]
+}

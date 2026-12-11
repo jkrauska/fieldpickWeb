@@ -1,0 +1,24 @@
+{
+  "id": "tiny-2027",
+  "leagueId": "example",
+  "name": "Tiny test season",
+  "blackouts": ["2027-03-13"],
+  "fields": [
+    { "id": "A1", "location": "Alpha Park", "name": "Field 1", "size": "46/60", "quality": "good" },
+    { "id": "B1", "location": "Bravo Park", "name": "Field 1", "size": "46/60", "quality": "bad" }
+  ],
+  "availability": [
+    { "fieldId": "A1", "weekdays": ["Sat"], "from": "2027-03-06", "to": "2027-03-20", "starts": ["09:00", "12:00"] },
+    { "fieldId": "B1", "weekdays": ["Sat"], "from": "2027-03-06", "to": "2027-03-20", "starts": ["09:00", "12:00"], "divisions": ["Majors"] }
+  ],
+  "divisions": [
+    { "id": "Majors", "name": "Majors", "gamesPerTeam": 3, "gameMinutes": 150 },
+    { "id": "TeeBall", "name": "Tee Ball", "gamesPerTeam": 2, "gameMinutes": 90 }
+  ],
+  "teams": [
+    { "code": "Majors_01", "divisionId": "Majors" },
+    { "code": "Majors_02", "divisionId": "Majors" },
+    { "code": "Majors_03", "divisionId": "Majors" },
+    { "code": "Majors_04", "divisionId": "Majors" }
+  ]
+}

@@ -1,0 +1,8 @@
+fieldpickWeb
+Copyright 2026 Joel Krauska and contributors
+
+Inspired by and derived from:
+  - fieldpick (https://github.com/jkrauska/fieldpick), Apache-2.0, Joel Krauska
+  - fieldpick fall variant (https://github.com/jamesmharvey/fieldpick), Apache-2.0, James Harvey
+
+Uses HiGHS (https://highs.dev), MIT License, via the `highs` npm package.
