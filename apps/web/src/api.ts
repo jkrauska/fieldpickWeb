@@ -58,3 +58,31 @@ export async function loadRun(id: string): Promise<SavedRun | null> {
 export async function deleteRun(id: string): Promise<boolean> {
   return (await fetch(`/api/runs/${encodeURIComponent(id)}`, { method: "DELETE" })).ok;
 }
+
+export interface SavedSeasonRow {
+  id: string;
+  name: string;
+  template: string | null;
+  updatedAt: string;
+}
+
+export async function listSeasons(): Promise<SavedSeasonRow[]> {
+  const r = await fetch("/api/seasons");
+  return r.ok ? ((await r.json()) as SavedSeasonRow[]) : [];
+}
+
+export async function loadSeason(id: string): Promise<unknown | null> {
+  const r = await fetch(`/api/seasons/${encodeURIComponent(id)}`);
+  return r.ok ? await r.json() : null;
+}
+
+/** Returns null on success, else the server's error text. */
+export async function saveSeason(season: Season, template?: string): Promise<string | null> {
+  const q = template ? `?template=${encodeURIComponent(template)}` : "";
+  const r = await fetch(`/api/seasons/${encodeURIComponent(season.id)}${q}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(season) });
+  return r.ok ? null : ((await r.json().catch(() => ({}))) as { error?: string }).error ?? `HTTP ${r.status}`;
+}
+
+export async function deleteSeason(id: string): Promise<boolean> {
+  return (await fetch(`/api/seasons/${encodeURIComponent(id)}`, { method: "DELETE" })).ok;
+}

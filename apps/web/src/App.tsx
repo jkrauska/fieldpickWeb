@@ -10,7 +10,8 @@ import { deleteRun, getRole, listRuns, loadRun, r2Cache, saveRun, type Role, typ
 import { allBent, runPlan, type GroupState, type RunOptions } from "./orchestrate.ts";
 import { ScheduleTable } from "./ScheduleTable.tsx";
 import { SeasonMap } from "./SeasonMap.tsx";
-import { SEASONS, initialSeasonId, rememberSeason } from "./seasons.ts";
+import { NewSeason } from "./NewSeason.tsx";
+import { BUILTIN, DEFAULT_SEASON, allSeasons, initialSeasonId, rememberSeason, type SeasonEntry } from "./seasons.ts";
 
 const EMPTY = parseSeason({ id: "", leagueId: "", name: "Loading…", fields: [], availability: [], divisions: [], teams: [] });
 
@@ -42,7 +43,9 @@ export function App() {
   const [saveNote, setSaveNote] = useState("");
   const readOnly = role !== "editor";
 
-  const entry = SEASONS.find((x) => x.id === seasonId) ?? SEASONS[0]!;
+  const [seasons, setSeasons] = useState<SeasonEntry[]>(BUILTIN);
+  const [newOpen, setNewOpen] = useState(false);
+  const entry = seasons.find((x) => x.id === seasonId) ?? BUILTIN.find((x) => x.id === DEFAULT_SEASON)!;
   const PUBLISHED = "published";
   const openRun = async (id: string) => {
     if (id === PUBLISHED) {
@@ -66,13 +69,20 @@ export function App() {
   };
 
   useEffect(() => void getRole().then(setRole), []);
+  const [seasonsReady, setSeasonsReady] = useState(false);
+  const refreshSeasons = async () => {
+    setSeasons(await allSeasons());
+    setSeasonsReady(true);
+  };
+  useEffect(() => void refreshSeasons(), []);
 
   // On season change: load its config, then open its latest saved run so nobody waits for a solve.
   useEffect(() => {
     let live = true;
     void (async () => {
-      const entry = SEASONS.find((x) => x.id === seasonId) ?? SEASONS[0]!;
-      const base = await entry.load();
+      if (!seasonsReady) return;
+      const base = await entry.load().catch(() => null);
+      if (!base) return setSeasonId(DEFAULT_SEASON);
       if (!live) return;
       rememberSeason(entry.id);
       setSeason(base);
@@ -82,6 +92,7 @@ export function App() {
       setElapsed(0);
       setShown(null);
       setFocusTeam(null);
+      setRun((r) => ({ ...r, opts: DEFAULT_OPTIONS, timeLimitSeconds: 20, raceWidth: 0 })); // a saved run below may override
       const list = await listRuns(base.id);
       if (!live) return;
       setRuns(list);
@@ -92,7 +103,7 @@ export function App() {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seasonId]);
+  }, [entry.id, seasonsReady]);
 
   const slots = useMemo(() => generateSlots(season), [season]);
   const colors = useMemo(() => divisionColors(season.divisions.map((d) => d.id)), [season.divisions]);
@@ -164,6 +175,17 @@ export function App() {
         </div>
       </div>
     )}
+    {newOpen && (
+      <NewSeason
+        seasons={seasons}
+        onClose={() => setNewOpen(false)}
+        onCreated={async (id) => {
+          setNewOpen(false);
+          await refreshSeasons();
+          setSeasonId(id);
+        }}
+      />
+    )}
     <div className="app" hidden={!phoneOk}>
       <header className="top">
         <img src="/logo-128.png" alt="fieldpick" className="logo" />
@@ -171,10 +193,11 @@ export function App() {
           <h1>fieldpick</h1>
           <span className="seasonline">
             <select className="seasonpick" value={seasonId} onChange={(e) => setSeasonId(e.target.value)} disabled={busy} title="Season">
-              {SEASONS.map((x) => (
-                <option key={x.id} value={x.id}>{x.label}</option>
+              {seasons.map((x) => (
+                <option key={x.id} value={x.id}>{x.label}{x.saved ? " ✎" : ""}</option>
               ))}
             </select>
+            {!readOnly && <button className="mini newbtn" onClick={() => setNewOpen(true)} disabled={busy} title="Start a new season from a past one">＋ New season</button>}
             {season.teams.length} teams · {season.fields.length} fields · {slots.length} slots
           </span>
         </div>

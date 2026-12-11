@@ -219,3 +219,22 @@ main { padding: 0.5rem 0.9rem; }
 .dates .wk > b { font-size: 0.62rem; color: #889; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 1px; }
 .dates .wk button { padding: 0.1rem 0.3rem; font-size: 0.72rem; border-radius: 4px; }
 .dates .wk small { font-size: 0.64rem; }
+.newbtn { margin-left: 0.2rem; }
+.modal { position: fixed; inset: 0; background: rgba(20, 30, 20, 0.35); display: grid; place-items: center; z-index: 50; }
+.newseason { background: #fff; border-radius: 10px; padding: 1rem 1.2rem; width: min(760px, 94vw); max-height: 92vh; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+.newseason h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.newseason .hint { color: #667; font-size: 0.8rem; margin: 0 0 0.6rem; }
+.nsgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 0.8rem; }
+.nsgrid label { display: flex; flex-direction: column; font-size: 0.78rem; font-weight: 600; gap: 0.15rem; }
+.nsgrid label.wide { grid-column: 1 / -1; }
+.nsgrid input, .nsgrid select { font: inherit; font-weight: 400; padding: 0.2rem 0.3rem; border: 1px solid #cfd6cc; border-radius: 5px; }
+.nsgrid small { font-weight: 400; color: #778; }
+.nsdivs { width: 100%; border-collapse: collapse; margin: 0.7rem 0 0.4rem; font-size: 0.8rem; }
+.nsdivs th { text-align: left; font-size: 0.7rem; color: #667; border-bottom: 1px solid #e3e7e0; padding: 0.15rem 0.3rem; }
+.nsdivs td { padding: 0.12rem 0.3rem; border-bottom: 1px solid #f0f2ee; }
+.nsdivs input { width: 4.2rem; font: inherit; padding: 0.1rem 0.25rem; border: 1px solid #cfd6cc; border-radius: 4px; }
+.nsdivs td.ok { color: #1f7a3a; }
+.newseason .bad, .nsdivs td.bad, .nsgrid small.bad { color: #c0392b; font-weight: 600; }
+.nsopts { display: flex; gap: 1rem; align-items: center; font-size: 0.8rem; color: #556; }
+.nsopts span { margin-left: auto; }
+.nsbtns { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.7rem; }

@@ -16,10 +16,17 @@ See [plan.md](plan.md) for the roadmap.
 ```
 apps/web/          React + Vite SPA and the Cloudflare Worker API (Hono, D1, R2)
 packages/core/     season schema, slot generation, validation (pure TypeScript)
-packages/solver/   model builder + HiGHS wrapper (browser and Node)
-fixtures/          test seasons and schedules: team codes only, no personal data
+packages/solver/   model builder + HiGHS wrapper (browser and Node), parallel runner
+fixtures/          seasons (Fall 2026, Spring 2026, Spring 2025 + its published schedule):
+                   team codes only, no personal data
+tools/             importers from the Python repos (read by syntax tree, never run), fit-rules
+bench/             full-season solve benchmark
+docs/              web.md, solver.md, findings.md, questions.md, future.md
 scripts/           privacy guard, git hooks
 ```
+
+In the app, pick a season from the header menu, or **＋ New season** to copy a past one with
+shifted dates. Solves run in your browser and are saved for everyone.
 
 ## Develop
 
@@ -27,7 +34,8 @@ scripts/           privacy guard, git hooks
 pnpm install
 ./scripts/install-hooks.sh
 pnpm test
-pnpm dev            # http://localhost:5173
+pnpm dev            # http://localhost:5173 (passwords in apps/web/.dev.vars)
+pnpm bench:fall 20  # solve Fall 2026 in Node; SEASON=spring-2026 for Spring
 ```
 
 The database schema is in `apps/web/migrations`. To apply it locally:

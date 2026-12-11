@@ -55,7 +55,7 @@ nosleep.page's (a tiny looping video) might help during computation.
 
 ## Seasons and data
 
-- **New-season wizard** (the season picker exists now: Fall 2026, Spring 2026, Spring 2025).
+- **Season editor** (plan.md §0 next #1): the New season dialog clones and shifts; editing availability, fields, rules, links and pins on a grid is still to do. Also: import a season from a spreadsheet the league already has.
 - **Side-by-side scorecard:** a run vs the published schedule (field balance, early starts,
   weeknights, rest days), instead of switching runs.
 - **Spring 2025 coach links:** recover them (James?) so the comparison is fair.

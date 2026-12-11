@@ -1,3 +1,4 @@
+import { Season } from "@fieldpick/core";
 import { Hono } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
 
@@ -219,6 +220,49 @@ app.delete("/runs/:id", editorOnly, async (c) => {
   if (!row) return c.json({ error: "not found" }, 404);
   await c.env.FILES.delete(row.r2_key);
   await c.env.DB.prepare("DELETE FROM runs WHERE id = ?").bind(c.req.param("id")).run();
+  return c.json({ ok: true });
+});
+
+// ---- Saved seasons: built with "New season" or edited and saved; JSON in R2, a row in D1 ----
+const SEASON_ID = /^[a-z0-9][a-z0-9-]{1,62}$/;
+
+app.get("/seasons", async (c) => {
+  const { results } = await c.env.DB.prepare("SELECT id, name, template, updated_at AS updatedAt FROM saved_seasons ORDER BY updated_at DESC").all();
+  return c.json(results);
+});
+
+app.get("/seasons/:id", async (c) => {
+  const row = await c.env.DB.prepare("SELECT r2_key FROM saved_seasons WHERE id = ?").bind(c.req.param("id")).first<{ r2_key: string }>();
+  const obj = row && (await c.env.FILES.get(row.r2_key));
+  if (!obj) return c.json({ error: "not found" }, 404);
+  return new Response(obj.body, { headers: { "content-type": "application/json" } });
+});
+
+app.put("/seasons/:id", editorOnly, async (c) => {
+  const id = c.req.param("id");
+  if (!SEASON_ID.test(id)) return c.json({ error: "season id: lowercase letters, digits and dashes" }, 400);
+  const body = await c.req.text();
+  if (body.length > MAX_BODY) return c.json({ error: "too large" }, 413);
+  const parsed = Season.safeParse(JSON.parse(body));
+  if (!parsed.success) return c.json({ error: "invalid season", issues: parsed.error.issues.slice(0, 5) }, 422);
+  if (parsed.data.id !== id) return c.json({ error: "id mismatch" }, 400);
+  const template = c.req.query("template") ?? null;
+  const key = `seasons/${id}.json`;
+  await c.env.FILES.put(key, JSON.stringify(parsed.data), { httpMetadata: { contentType: "application/json" } });
+  await c.env.DB.prepare(
+    "INSERT INTO saved_seasons (id, name, template, r2_key) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET name = excluded.name, updated_at = datetime('now')",
+  )
+    .bind(id, parsed.data.name.slice(0, 120), template, key)
+    .run();
+  return c.json({ ok: true, id });
+});
+
+app.delete("/seasons/:id", editorOnly, async (c) => {
+  const id = c.req.param("id");
+  const row = await c.env.DB.prepare("SELECT r2_key FROM saved_seasons WHERE id = ?").bind(id).first<{ r2_key: string }>();
+  if (!row) return c.json({ error: "not found" }, 404);
+  await c.env.FILES.delete(row.r2_key);
+  await c.env.DB.prepare("DELETE FROM saved_seasons WHERE id = ?").bind(id).run();
   return c.json({ ok: true });
 });
 

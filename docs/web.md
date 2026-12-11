@@ -7,14 +7,17 @@
   static assets (Workers static assets, `run_worker_first: true` so the gate sees every request).
   Built and run with `@cloudflare/vite-plugin`, so `pnpm dev` runs the real Worker runtime
   (workerd) with local D1/R2.
-- **D1** (`fieldpick`) for leagues, users, memberships, season versions and schedules
-  (`apps/web/migrations`). **R2** (`fieldpick-files`) for exports and logs.
+- **D1** (`fieldpick`, `apps/web/migrations`): saved runs (`0002`) and saved seasons (`0003`), plus
+  the multi-tenant tables from `0001` (leagues, users, memberships, season versions), which are
+  unused until per-user sign-in. **R2** (`fieldpick-files`) holds the payloads: runs, seasons and
+  the group cache.
 - **Hosting:** fieldpick.com and www.fieldpick.com are Worker custom domains (Cloudflare DNS).
 
 ## Access
 
-An interim **shared password gate**: `POST /login` checks the `SITE_PASSWORD` secret and sets
-an HttpOnly cookie holding a SHA-256 of the password. Changing the secret logs everyone out.
+An interim **shared password gate** with two roles: `POST /login` checks the password against
+`SITE_PASSWORD` (editor) and `VIEWER_PASSWORD` (viewer) and sets an HttpOnly cookie holding a SHA-256 of
+the role and secret. Changing the secret logs everyone out.
 `/api/health` and the logo are public. Per-user sign-in (Google + magic link) and league roles
 come with multi-tenancy (plan.md, phase 7). The tables already exist.
 
@@ -29,6 +32,20 @@ printf 'SITE_PASSWORD=pw1,pw2\nVIEWER_PASSWORD=pw3\n' > apps/web/.dev.vars   # l
 switches seasons; the choice is kept in `?season=` and localStorage. Saved runs are per season.
 A season with a `published` schedule (Spring 2025) also offers **📋 Published schedule** in the
 runs menu, shown as a single pseudo-group so every view and the validator can score it.
+
+**＋ New season** (editors; `src/NewSeason.tsx`, `core/builder.ts` `cloneSeason`) starts a season
+from any listed one:
+- It keeps the fields, availability pattern, division rules and solve plan.
+- It moves every date by whole weeks to the new week-1 start, so weekdays never change. It defaults to
+  one year on (52 weeks).
+- It prefills the moved blackouts, to be edited for this year's holidays.
+- Team counts and games per team are set per division, with a live capacity check (games needed
+  against slots).
+- Team codes are regenerated (`Majors_01…`). Coach links and team pins start empty, since they name
+  last year's teams; boxes can keep them.
+
+The result is stored at `R2 seasons/<id>.json` with a row in D1 `saved_seasons`, and is listed in the season
+menu with ✎. Editing slots and fields on a grid is next (plan.md).
 
 ### Roles
 
@@ -74,6 +91,8 @@ Every constraint, drawn where it applies (`src/SeasonMap.tsx`):
 | `GET /api/cache/:key`, `PUT` (optimal only) | any / editor |
 | `GET /api/runs?season=`, `GET /api/runs/:id` | any |
 | `POST /api/runs`, `DELETE /api/runs/:id` | editor |
+| `GET /api/seasons`, `GET /api/seasons/:id` | any |
+| `PUT /api/seasons/:id` (validated with the zod schema), `DELETE` | editor |
 
 ## Solving in the browser
 
@@ -87,8 +106,9 @@ Every constraint, drawn where it applies (`src/SeasonMap.tsx`):
 
 | Tab | What it shows |
 |---|---|
-| Field grid | fields × time for each Sunday. Dashed blocks are open slots (the league's allocation), solid blocks are games, red outlines are rule problems. Click a team to focus it. |
+| Field grid | fields × time for each date (day buttons grouped by week). Dashed blocks are open slots (the league's allocation), solid blocks are games, red outlines are rule problems. Click a team to focus it. |
 | Table | spreadsheet view: sortable and filterable, flags problem rows, **Download CSV** (SportsConnect columns). Replaces publishing to a Google Sheet. |
+| Season map | every constraint where it applies (see above). |
 | Field balance | team × field heatmap against fair-share bands, plus home/away. |
 | Issues | bent links/pins (elastic), validator violations, accepted overlaps. |
 | Fields | field cards: size, infield, quality, slots per division. |

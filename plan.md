@@ -13,6 +13,45 @@ Inspirations (read-only references, not dependencies):
 
 ---
 
+## 0. Status (2026-12-11)
+
+Live at fieldpick.com behind the interim password gate (editor and viewer roles).
+
+**Works today**
+- Three seasons in the app: **Fall 2026**, **Spring 2026** and **Spring 2025** (the latter with its
+  published schedule to compare against). All three solve in the browser or `bench/` with
+  **0 validator violations**: Spring 2025 is fully proven optimal, and Spring 2026 has 7 of 9 groups
+  proven optimal.
+- Model: unordered-pair variables, hard first then elastic diagnosis, polished incumbents, groups
+  solved in parallel along a dependency DAG with auto race width. The spring division rules
+  (per-week, weeknights, back-to-back, n-in-m days, week 1, every weekend, field limits, game and
+  opponent ranges) are shared count rules, used by both the model and the validator.
+- Views: field grid, table and CSV, Season map (capacity, availability, coach-link graph, pins),
+  Field balance, Issues, Fields. One division chip/toggle system.
+- Saved runs (R2 + D1) and a cache of proven-optimal groups, so nobody re-solves the same thing.
+- **＋ New season:** clone any season to a new start date (whole-week shift), set team counts and games,
+  and see a live capacity check. Saved seasons live on the server.
+
+**Next, in order**
+1. **Season editor:** edit availability on a grid (paint division × field × start × weekday, add or
+   drop dates), field metadata, division rules, coach links and pins. Then a new season can be fully
+   prepared without JSON, ready for **Spring 2027** inputs.
+2. **Solve progress UI:** a countdown per group, the "long pole" highlight, Screen Wake Lock and a
+   leave-page warning (docs/future.md).
+3. **Hand edits:** move/swap games with live validation, lock games, re-solve the rest (§7).
+4. **Exports:** SportsConnect CSV round-trip test, GameChanger CSV, per-team pages, iCal.
+5. **Remaining spring rules** once James answers docs/questions.md.
+6. **Per-user sign-in and multi-tenancy** (phase 7); the tables exist.
+
+Differences from the original plan:
+- The season schema lives in `packages/core/src/season.ts` (§3 is the sketch).
+- Docs are `docs/web.md`, `solver.md`, `findings.md`, `questions.md` and `future.md`, not
+  `decisions.md`.
+- There's no `packages/cli` yet: `bench/` and the Node `worker_threads` runner cover it.
+- Spring 2024 wasn't imported. Spring 2025 was rebuilt from its published schedule, since its inputs are gone.
+
+---
+
 ## 1. Goals
 
 1. **Same or better schedules** than the Python tool, reproducible from one
@@ -287,17 +326,28 @@ fieldpickWeb/
 
 ## 10. Phases
 
+Status: ✅ done · 🟡 partly · ⬜ not started
+
 | # | Milestone | Done when |
 |---|---|---|
-| 0 | **Scaffold**: repo, pnpm workspace, CI, Pages deploy of a hello page at fieldpick.com, sign-in + league/tenant skeleton | `git push` deploys; two leagues can't see each other's data |
-| 1 | **Core + fixtures**: Season schema, slot generation, importer from both repos (Spring 2024/2025, Fall 2026), validator ported incl. spring checks, golden tests green | the validator passes on the Spring 2025 + Fall 2026 published schedules |
-| 2 | **Solver in browser**: model builder + HiGHS worker, the 4-team example, then one real division (Spring 2025 Tee Ball), then a spring division with weekday rules | Spring 2025 Rookie solves in the browser and passes the validator |
-| 3 | **Schedule views**: grid/team/calendar, drag-edit with live validation, CSV exports | SportsConnect CSV round-trips |
-| 4 | **Fields**: map, metadata editor, availability grid, usage heatmaps | |
-| 5 | **Constraint board**: catalog UI, pins, coach-link graph, impact preview, post-solve status | all Spring 2025 + Fall 2026 constraints editable without code |
-| 6 | **Full season**: solve groups, lexicographic objective, elastic infeasibility report, benchmark vs PuLP/CBC; CLI fallback | the full Spring 2025 configuration solves; Fall 2026 too |
-| 7 | **Persistence + publish**: D1 versions, R2 exports, Google Sheet publish, iCal, league onboarding | a second (test) league can be set up without code |
-| 8 | **Spring 2027 live**: enter the real Spring 2027 fields, teams and constraints, solve, hand-edit, publish | SFLL Spring 2027 schedule published from fieldpick.com |
+| 0 ✅ | **Scaffold**: repo, pnpm workspace, CI, Pages deploy of a hello page at fieldpick.com, sign-in + league/tenant skeleton | `git push` deploys; two leagues can't see each other's data |
+| 1 ✅ | **Core + fixtures**: Season schema, slot generation, importer from both repos (Spring 2024/2025, Fall 2026), validator ported incl. spring checks, golden tests green | the validator passes on the Spring 2025 + Fall 2026 published schedules |
+| 2 ✅ | **Solver in browser**: model builder + HiGHS worker, the 4-team example, then one real division (Spring 2025 Tee Ball), then a spring division with weekday rules | Spring 2025 Rookie solves in the browser and passes the validator |
+| 3 🟡 | **Schedule views**: grid/team/calendar, drag-edit with live validation, CSV exports | SportsConnect CSV round-trips |
+| 4 🟡 | **Fields**: map, metadata editor, availability grid, usage heatmaps | |
+| 5 🟡 | **Constraint board**: catalog UI, pins, coach-link graph, impact preview, post-solve status | all Spring 2025 + Fall 2026 constraints editable without code |
+| 6 ✅ | **Full season**: solve groups, lexicographic objective, elastic infeasibility report, benchmark vs PuLP/CBC; CLI fallback | the full Spring 2025 configuration solves; Fall 2026 too |
+| 7 🟡 | **Persistence + publish**: D1 versions, R2 exports, Google Sheet publish, iCal, league onboarding | a second (test) league can be set up without code |
+| 8 ⬜ | **Spring 2027 live**: enter the real Spring 2027 fields, teams and constraints, solve, hand-edit, publish | SFLL Spring 2027 schedule published from fieldpick.com |
+
+Notes on the partly-done phases:
+- **3:** the grid, table, CSV and Field balance exist. Drag-edit, the diff view and the SportsConnect
+  round-trip don't yet.
+- **4:** there's a Fields tab and the Season map's availability grid. No map yet, and no editing.
+- **5:** links and pins can be switched on and off, and there's a coach-link graph, capacity checks
+  and a bent report. The rule cards aren't editable yet.
+- **6:** the full seasons solve. Lexicographic tiers and the CLI aren't done.
+- **7:** runs, seasons and the cache are kept in R2/D1. No Sheets publish, iCal or league onboarding yet.
 
 ## 11. Risks
 

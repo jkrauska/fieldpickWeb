@@ -28,13 +28,28 @@ Hard constraints:
 | Rule | Row |
 |---|---|
 | one game per slot | Σ y[s,·] ≤ 1 |
-| games per team | Σ plays(t) = gamesPerTeam |
+| games per team | Σ plays(t) = gamesPerTeam, or `gamesMin..gamesMax` (more games rewarded) |
 | one game per team per date | Σ plays(t, date) ≤ 1 |
-| opponent balance | ⌊g/(n−1)⌋ ≤ meetings(pair) ≤ ⌈g/(n−1)⌉ |
-| home/away within 1 | −1 ≤ Σ (2·home_t − meetings) ≤ 1 (linear in k and y) |
+| opponent balance | ⌊g/(n−1)⌋ ≤ meetings(pair) ≤ ⌈g/(n−1)⌉, or `opponentMin..Max` |
+| home/away within d | −d ≤ Σ (2·home_t − meetings) ≤ d (linear in k and y; d = `homeAwayMaxDiff`, default 1) |
+| division rules (spring) | each is a count rule, see below |
 | shared-coach links (same group) | plays(A, s) + Σ plays(B, s′ overlapping s) ≤ 1 |
 | links to earlier groups | plays(A, s overlapping B's fixed games) = 0 |
 | pins | Σ plays(team, matching slots) {=,≤,≥} n |
+
+**Division rules** (`Division.rules`, used by Spring 2025/2026): `core/rules.ts` turns each into
+`CountRule`s, "each team plays min..max games in this slot set". The model adds one row per
+team and rule (`cr_` ≤ max, `crl_` ≥ min), and the validator checks the same sets, so the two can't
+drift apart.
+
+| Rule | Slot set and bound |
+|---|---|
+| `maxPerWeek`, `maxWeeknightsPerWeek` | the week's slots (weeks from `Season.weekStart`) / its Mon–Fri slots, ≤ n |
+| `noBackToBack` (`on` / `weekend-ok`) | two consecutive dates, ≤ 1 (`weekend-ok` skips Sat→Sun) |
+| `windows` `{games, days}` | every run of `days` consecutive dates, ≤ games |
+| `playWeek1`, `everyWeekend` | week 1 / each weekend, ≥ 1 (only when there are enough slots) |
+| `minWeekendGames` | all weekend slots, ≥ n |
+| `limits` | slots matching a field / location / region, weekdays, latest start, min..max |
 
 Soft goals (minimized):
 
@@ -73,7 +88,16 @@ to the incumbent and re-solves the LP, so reported objectives and bent lists are
 slot/day, game counts, home/away, opponent balance, link overlaps, pins) and reports team ×
 field counts. Tests require every violation to be explained by a reported bend.
 
-## Benchmarks (Fall 2026, 20 s/group, parallel)
+## Benchmarks
+
+Spring (40 s/group, auto race width; details in findings.md):
+
+| Season | Games | Result | Wall |
+|---|---|---|---|
+| Spring 2026 | 496 | 0 violations, 7 of 9 groups proven optimal (AAA and JR solved separately) | 145 s |
+| Spring 2025 | 505 | 0 violations, all 9 proven optimal | 63 s |
+
+### Fall 2026 (20 s/group, parallel)
 
 | Group | Binaries | Result |
 |---|---|---|
@@ -92,4 +116,6 @@ elastic report shows exactly which links create the knots.
 
 - Lexicographic tiers (James's 2-phase solve): lock field balance, then optimize early starts.
 - Warm starts from the previous schedule (HiGHS `setSolution`) for edit-and-resolve.
-- A round-robin decomposition (week pairing, then slot assignment) for spring seasons.
+- A round-robin decomposition (week pairing, then slot assignment) if spring seasons get bigger.
+- The spring rules still missing (findings.md): weekend back-to-back at most once, 3-in-6 with
+  exemptions, the AL/NL cross-league minimum.
