@@ -12,10 +12,12 @@
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck",
     "privacy": "node scripts/privacy-guard.mjs",
-    "deploy": "pnpm --filter @fieldpick/web deploy"
+    "deploy": "pnpm --filter @fieldpick/web deploy",
+    "bench:fall": "cd packages/solver && tsx ../../bench/fall.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.0",
     "vitest": "^4.0.0"
   },

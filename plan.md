@@ -25,14 +25,18 @@ Inspirations (read-only references, not dependencies):
 5. **Explainable failures:** when a model is infeasible, it says *which*
    constraints are fighting, instead of just "CBC found no solution".
 6. **Hand edits with live validation:** drag a game, and every check re-runs instantly.
-7. **The same exports as today:** SportsConnect upload CSV, GameChanger CSV,
-   per-team HTML/PDF schedules, Google Sheet, and iCal.
+7. **A spreadsheet/table view in the app** (sortable, filterable, editable) replaces
+   publishing to a Google Sheet. Exports: SportsConnect upload CSV, GameChanger CSV,
+   per-team HTML/PDF schedules, and iCal.
 
 **Decided:** the app is **multi-tenant from the start**: any league can sign up.
 SFLL is the first tenant, and its config is just data, never hard-coded rules.
 Every table and object is scoped by `leagueId`, and users have per-league roles
 (owner / scheduler / viewer). Auth is app-level (Google sign-in + email magic
 link), not Cloudflare Access.
+
+**Decided (interim):** the whole site sits behind a shared password (Cloudflare
+secret `SITE_PASSWORD`) until per-user sign-in lands.
 
 **Decided:** storage is **Cloudflare D1** (SQLite: leagues, users, roles, season
 versions, schedules, solve runs, audit log) plus **R2** (exports, solver logs,

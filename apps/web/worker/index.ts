@@ -1,11 +1,34 @@
 import { Hono } from "hono";
-import { getCookie } from "hono/cookie";
+import { getCookie, setCookie } from "hono/cookie";
 
 export interface Env {
   DB: D1Database;
   FILES: R2Bucket;
   ASSETS: Fetcher;
+  /** Shared site password (interim gate until per-user sign-in). Set with `wrangler secret put SITE_PASSWORD`. */
+  SITE_PASSWORD?: string;
 }
+
+const GATE_COOKIE = "fp_gate";
+
+async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** The cookie holds a hash of the password, so changing the secret logs everyone out. */
+const gateToken = (pw: string) => sha256(`fieldpick-gate:${pw}`);
+
+const LOGIN_PAGE = (error = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>fieldpick</title>
+<style>body{font-family:system-ui,sans-serif;background:#f6f7f4;display:grid;place-items:center;min-height:100vh;margin:0;color:#1c2430}
+form{background:#fff;border:1px solid #dde2da;border-radius:12px;padding:2rem;display:grid;gap:.75rem;min-width:280px;text-align:center}
+h1{margin:0;color:#1f5f3a}input{padding:.6rem;border:1px solid #ccd;border-radius:6px;font-size:1rem}
+button{padding:.6rem;border:0;border-radius:6px;background:#1f5f3a;color:#fff;font-size:1rem;cursor:pointer}.err{color:#a12;margin:0}</style></head>
+<body><form method="post" action="/login"><img src="/foam-finger.svg" alt="" width="72" height="72" style="margin:auto">
+<h1>fieldpick</h1>${error ? `<p class="err">${error}</p>` : ""}
+<input type="password" name="password" placeholder="Password" autofocus required>
+<button type="submit">Enter</button></form></body></html>`;
 
 type Role = "owner" | "scheduler" | "viewer";
 const RANK: Record<Role, number> = { viewer: 0, scheduler: 1, owner: 2 };
@@ -16,7 +39,32 @@ interface User {
 }
 
 type Vars = { user: User | null };
-const app = new Hono<{ Bindings: Env; Variables: Vars }>().basePath("/api");
+const site = new Hono<{ Bindings: Env }>();
+const app = new Hono<{ Bindings: Env; Variables: Vars }>();
+
+// Password gate in front of everything (assets included) except the login form and logo.
+site.post("/login", async (c) => {
+  const pw = c.env.SITE_PASSWORD;
+  const form = await c.req.parseBody();
+  if (!pw || form.password !== pw) return c.html(LOGIN_PAGE("Wrong password"), 401);
+  setCookie(c, GATE_COOKIE, await gateToken(pw), { httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+  return c.redirect("/");
+});
+
+site.get("/logout", (c) => {
+  setCookie(c, GATE_COOKIE, "", { path: "/", maxAge: 0 });
+  return c.redirect("/");
+});
+
+site.use("*", async (c, next) => {
+  if (c.req.path === "/foam-finger.svg" || c.req.path === "/api/health") return next();
+  const pw = c.env.SITE_PASSWORD;
+  if (!pw) return c.text("SITE_PASSWORD is not configured", 503);
+  if (getCookie(c, GATE_COOKIE) !== (await gateToken(pw))) {
+    return c.req.path.startsWith("/api/") ? c.json({ error: "locked" }, 401) : c.html(LOGIN_PAGE(), 401);
+  }
+  return next();
+});
 
 // Resolve the session cookie to a user. Sign-in (Google OAuth + magic link) is phase 0b;
 // until it exists nobody has a session, so every league-scoped route answers 401.
@@ -64,4 +112,8 @@ app.get("/leagues/:league/seasons", async (c) => {
 
 app.notFound((c) => c.json({ error: "not found" }, 404));
 
-export default app;
+site.route("/api", app);
+// Everything else is the SPA, served from static assets once the gate has passed.
+site.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
+
+export default site;

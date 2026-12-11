@@ -1,0 +1,1817 @@
+{
+ "id": "fall-2026",
+ "leagueId": "sfll",
+ "name": "Fall 2026",
+ "source": "jamesmharvey/fieldpick @ 1ce8d71 (inputs.py, fall-2026-field-matrix.csv, create-calendar.py)",
+ "blackouts": [],
+ "fields": [
+  {
+   "id": "TEP",
+   "location": "Tepper",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "TI",
+   "quality": "good"
+  },
+  {
+   "id": "APT",
+   "location": "Aptos",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "BBD1",
+   "location": "Balboa",
+   "name": "D1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "BBD2",
+   "location": "Balboa",
+   "name": "D2",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "FSN",
+   "location": "Fort Scott",
+   "name": "North Diamond",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "bad"
+  },
+  {
+   "id": "FSS",
+   "location": "Fort Scott",
+   "name": "South Diamond",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "bad"
+  },
+  {
+   "id": "JKD1",
+   "location": "Jackson Park",
+   "name": "Diamond 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "JS",
+   "location": "Junipero Serra",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "LAR",
+   "location": "Larsen",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "LH",
+   "location": "Laurel Hill",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "PRK",
+   "location": "Parkside",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "PTD2",
+   "location": "Potrero",
+   "name": "D2",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "RSD1",
+   "location": "Rossi",
+   "name": "Field 1",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "RSD2",
+   "location": "Rossi",
+   "name": "Field 2",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "SR",
+   "location": "Sunset Rec",
+   "name": "Diamond",
+   "size": "46/60",
+   "surface": "grass",
+   "infield": "dirt",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "WSD1",
+   "location": "West Sunset",
+   "name": "Field 1",
+   "size": "60/90",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "WSD2",
+   "location": "West Sunset",
+   "name": "D2",
+   "size": "60/90",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "WSD3",
+   "location": "West Sunset",
+   "name": "Field 3",
+   "size": "60/90",
+   "surface": "grass",
+   "infield": "grass",
+   "region": "SF",
+   "quality": "good"
+  }
+ ],
+ "availability": [
+  {
+   "fieldId": "BBD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "BBD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "JS",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "PTD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "SR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "JKD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "PRK",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "RSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "RSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "SR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "08:30"
+   ],
+   "divisions": [
+    "AAA"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "JR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "JR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "JR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "JR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "08:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "JKD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "JS",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "dates": [
+    "2026-09-13",
+    "2026-09-27",
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01"
+   ]
+  },
+  {
+   "fieldId": "LH",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "LF"
+   ],
+   "dates": [
+    "2026-09-20",
+    "2026-11-08"
+   ]
+  },
+  {
+   "fieldId": "BBD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "MJ"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "BBD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "MJ"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:30"
+   ],
+   "divisions": [
+    "MJ"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD3",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "MJ"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD3",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "MJ"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "dates": [
+    "2026-09-13",
+    "2026-09-27",
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "dates": [
+    "2026-09-20",
+    "2026-11-08"
+   ]
+  },
+  {
+   "fieldId": "LH",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "dates": [
+    "2026-09-20",
+    "2026-11-08"
+   ]
+  },
+  {
+   "fieldId": "LH",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "dates": [
+    "2026-09-13",
+    "2026-09-27",
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01"
+   ]
+  },
+  {
+   "fieldId": "PTD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "RSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "RSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "RK"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "SR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "SR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "SR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "WSD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "SR"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "BBD2",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "JS",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "LH",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "PRK",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "08:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "dates": [
+    "2026-09-20",
+    "2026-11-08"
+   ]
+  },
+  {
+   "fieldId": "LH",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "dates": [
+    "2026-09-13",
+    "2026-09-27",
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01"
+   ]
+  },
+  {
+   "fieldId": "PRK",
+   "weekdays": [
+    "Sun"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "UF"
+   ],
+   "from": "2026-09-13",
+   "to": "2026-11-08"
+  }
+ ],
+ "divisions": [
+  {
+   "id": "TB",
+   "name": "Tee Ball",
+   "gamesPerTeam": 9,
+   "gameMinutes": 120
+  },
+  {
+   "id": "LF",
+   "name": "Lower Farm",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "UF",
+   "name": "Upper Farm",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "RK",
+   "name": "Rookie",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "AA",
+   "name": "Minors AA",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "AAA",
+   "name": "Minors AAA",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "MJ",
+   "name": "Majors",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "JR",
+   "name": "Juniors",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  },
+  {
+   "id": "SR",
+   "name": "Seniors",
+   "gamesPerTeam": 9,
+   "gameMinutes": 180
+  }
+ ],
+ "teams": [
+  {
+   "code": "TeeBall_01",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_02",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_03",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_04",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_05",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_06",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_07",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_08",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_09",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TeeBall_10",
+   "divisionId": "TB"
+  },
+  {
+   "code": "LowerFarm_01",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_02",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_03",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_04",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_05",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_06",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_07",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_08",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_09",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LowerFarm_10",
+   "divisionId": "LF"
+  },
+  {
+   "code": "UpperFarm_01",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_02",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_03",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_04",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_05",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_06",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_07",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_08",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_09",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UpperFarm_10",
+   "divisionId": "UF"
+  },
+  {
+   "code": "Rookie_01",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_02",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_03",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_04",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_05",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_06",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_07",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_08",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_09",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_10",
+   "divisionId": "RK"
+  },
+  {
+   "code": "AA_01",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_02",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_03",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_04",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_05",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_06",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_07",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_08",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_09",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_10",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_11",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_12",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AAA_01",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_02",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_03",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_04",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_05",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_06",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_07",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_08",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_09",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_10",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_11",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_12",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "Majors_01",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_02",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_03",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_04",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_05",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_06",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_07",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_08",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_09",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_10",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Juniors_01",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_02",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_03",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_04",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Seniors_01",
+   "divisionId": "SR"
+  },
+  {
+   "code": "Seniors_02",
+   "divisionId": "SR"
+  },
+  {
+   "code": "Seniors_03",
+   "divisionId": "SR"
+  },
+  {
+   "code": "Seniors_04",
+   "divisionId": "SR"
+  }
+ ],
+ "links": [
+  {
+   "a": "AAA_05",
+   "b": "LowerFarm_08",
+   "kind": "coach",
+   "label": "Shared coach 01",
+   "relaxed": true
+  },
+  {
+   "a": "AAA_05",
+   "b": "TeeBall_04",
+   "kind": "coach",
+   "label": "Shared coach 02",
+   "relaxed": true
+  },
+  {
+   "a": "AA_08",
+   "b": "Majors_01",
+   "kind": "coach",
+   "label": "Shared coach 03"
+  },
+  {
+   "a": "AA_04",
+   "b": "Seniors_03",
+   "kind": "coach",
+   "label": "Shared coach 04"
+  },
+  {
+   "a": "Juniors_03",
+   "b": "Majors_09",
+   "kind": "coach",
+   "label": "Shared coach 05"
+  },
+  {
+   "a": "AA_11",
+   "b": "Majors_04",
+   "kind": "coach",
+   "label": "Shared coach 06"
+  },
+  {
+   "a": "AA_12",
+   "b": "Majors_01",
+   "kind": "coach",
+   "label": "Shared coach 07"
+  },
+  {
+   "a": "AA_06",
+   "b": "UpperFarm_04",
+   "kind": "coach",
+   "label": "Shared coach 08"
+  },
+  {
+   "a": "AAA_02",
+   "b": "UpperFarm_06",
+   "kind": "coach",
+   "label": "Shared coach 09"
+  },
+  {
+   "a": "LowerFarm_01",
+   "b": "Seniors_04",
+   "kind": "coach",
+   "label": "Shared coach 10"
+  },
+  {
+   "a": "AA_08",
+   "b": "TeeBall_03",
+   "kind": "coach",
+   "label": "Shared coach 11"
+  },
+  {
+   "a": "Rookie_08",
+   "b": "TeeBall_08",
+   "kind": "coach",
+   "label": "Shared coach 12"
+  },
+  {
+   "a": "AA_02",
+   "b": "TeeBall_05",
+   "kind": "coach",
+   "label": "Shared coach 13"
+  },
+  {
+   "a": "AA_12",
+   "b": "UpperFarm_06",
+   "kind": "coach",
+   "label": "Shared coach 14"
+  },
+  {
+   "a": "LowerFarm_01",
+   "b": "TeeBall_09",
+   "kind": "coach",
+   "label": "Shared coach 15"
+  }
+ ],
+ "pins": [
+  {
+   "team": "Majors_09",
+   "op": "==",
+   "n": 1,
+   "why": "Majors_09 early game 9/13",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-09-13",
+   "start": "09:00"
+  },
+  {
+   "team": "AAA_06",
+   "op": "==",
+   "n": 1,
+   "why": "AAA_06 keeps its Tepper game 10/18",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-10-18",
+   "fieldMatch": "Tepper"
+  },
+  {
+   "team": "AAA_06",
+   "op": "==",
+   "n": 0,
+   "why": "AAA_06 off Tepper 10/25",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-10-25",
+   "fieldMatch": "Tepper"
+  },
+  {
+   "team": "AAA_05",
+   "op": "==",
+   "n": 1,
+   "why": "AAA_05 -> 8:30 Tepper 9/13 (their only Tepper game; accepts coach overlaps)",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-09-13",
+   "fieldMatch": "Tepper"
+  },
+  {
+   "team": "AAA_02",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: AAA_02 -> 8:30 Tepper 10/11 (its Tepper game)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "08:30",
+   "fieldMatch": "Tepper"
+  },
+  {
+   "team": "UpperFarm_06",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: UF_06 -> 12:00 Aptos 10/11 (clears Coach11 for AAA_02)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "12:00",
+   "fieldMatch": "Aptos"
+  },
+  {
+   "team": "AA_12",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: AA_12 -> 9:00 10/11 (clears Coach03 vs UF_06)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "09:00"
+  },
+  {
+   "team": "Majors_01",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: Majors_01 -> 14:30 10/11 (clears Coach09 vs AA_12)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "14:30"
+  },
+  {
+   "team": "AA_08",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: AA_08 -> 11:00 10/11 (clears Coach16 vs MJ_01, Coach12 vs TB_03)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "11:00"
+  },
+  {
+   "team": "TeeBall_03",
+   "op": "==",
+   "n": 1,
+   "why": "cascade seed: TB_03 -> 9:00 10/11 (clears Coach12 vs AA_08)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "09:00"
+  },
+  {
+   "team": "AA_07",
+   "op": "==",
+   "n": 1,
+   "why": "AA_07 morning game (9 or 11) on 10/18",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-10-18",
+   "startMax": "11:30"
+  },
+  {
+   "team": "AA_07",
+   "op": "==",
+   "n": 1,
+   "why": "AA_07 9:00 on 11/1 (hard; drop to soft if it makes the model infeasible)",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-11-01",
+   "start": "09:00"
+  },
+  {
+   "team": "AA_05",
+   "op": "==",
+   "n": 1,
+   "why": "Coach17 (AA_05 / Minors AA Team 5) latest afternoon game 9/27 (14:00 is the latest AA start)",
+   "kind": "request",
+   "enabled": true,
+   "date": "2026-09-27",
+   "start": "14:00"
+  },
+  {
+   "team": "AA_04",
+   "op": "==",
+   "n": 0,
+   "why": "Coach04: AA_04 off 11:00 all weeks (leave a Seniors slot free for Seniors_03)",
+   "kind": "workaround",
+   "enabled": false,
+   "start": "11:00"
+  },
+  {
+   "team": "AA_04",
+   "op": "==",
+   "n": 0,
+   "why": "Coach04: AA_04 off 11:30 Tepper all weeks",
+   "kind": "workaround",
+   "enabled": false,
+   "start": "11:30"
+  },
+  {
+   "team": "LowerFarm_01",
+   "op": "==",
+   "n": 9,
+   "why": "Coach05/Coach15 fix: LF_01 lives in the weekly 14:00 LF slot (Larsen x7, LH wks 2+9)",
+   "kind": "workaround",
+   "enabled": false,
+   "start": "14:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00 (clears LF_01's 14:00; the 12-3 slot would overlap)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-13",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-20",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-27",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-04",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-18",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-25",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-11-01",
+   "start": "09:00"
+  },
+  {
+   "team": "Seniors_04",
+   "op": "==",
+   "n": 1,
+   "why": "Coach05: Sr_04 -> 9:00",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-11-08",
+   "start": "09:00"
+  },
+  {
+   "team": "AA_04",
+   "op": "==",
+   "n": 1,
+   "why": "squeeze fix: AA_04 -> 9:00 wk3 (frees Sr_03 to noon)",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-27",
+   "start": "09:00"
+  },
+  {
+   "team": "AA_04",
+   "op": "==",
+   "n": 1,
+   "why": "squeeze fix: AA_04 -> 9:00 wk4",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-04",
+   "start": "09:00"
+  },
+  {
+   "team": "AA_04",
+   "op": "==",
+   "n": 1,
+   "why": "squeeze fix: AA_04 -> 9:00 wk7",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-25",
+   "start": "09:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 morning wk2",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-20",
+   "start": "11:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 morning wk3",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-27",
+   "start": "11:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 morning wk4",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-04",
+   "start": "11:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 morning wk8",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-11-01",
+   "start": "11:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 1,
+   "why": "Coach02: LF_08 -> 8:00 wk9",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-11-08",
+   "start": "08:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk2",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-20",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk3",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-09-27",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk4",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-04",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk5",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-11",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk6",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-18",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk7",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-10-25",
+   "start": "14:00"
+  },
+  {
+   "team": "LowerFarm_08",
+   "op": "==",
+   "n": 0,
+   "why": "Coach02: LF_08 not in 14:00 slot wk8",
+   "kind": "workaround",
+   "enabled": false,
+   "date": "2026-11-01",
+   "start": "14:00"
+  }
+ ],
+ "solvePlan": [
+  [
+   "JR",
+   "SR"
+  ],
+  [
+   "TB"
+  ],
+  [
+   "LF"
+  ],
+  [
+   "UF",
+   "AAA"
+  ],
+  [
+   "RK"
+  ],
+  [
+   "AA",
+   "MJ"
+  ]
+ ]
+}

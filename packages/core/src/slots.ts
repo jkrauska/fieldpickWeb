@@ -33,13 +33,17 @@ export function generateSlots(season: Season): Slot[] {
   const blackouts = new Set(season.blackouts);
   const byId = new Map<string, Slot>();
   for (const t of season.availability) {
-    for (const date of dateRange(t.from, t.to)) {
+    const dates = t.dates ?? dateRange(t.from!, t.to!);
+    for (const date of dates) {
       if (blackouts.has(date)) continue;
       const wd = weekdayOf(date);
       if (!t.weekdays.includes(wd)) continue;
       for (const start of t.starts) {
         const id = `${date}|${t.fieldId}|${start}`;
-        byId.set(id, { id, date, weekday: wd, fieldId: t.fieldId, start, divisions: t.divisions });
+        const prev = byId.get(id);
+        // Two templates for one slot (e.g. a field shared by Juniors and Seniors) merge their divisions.
+        const divisions = prev && (!prev.divisions || !t.divisions) ? undefined : [...new Set([...(prev?.divisions ?? []), ...(t.divisions ?? [])])];
+        byId.set(id, { id, date, weekday: wd, fieldId: t.fieldId, start, divisions: t.divisions || prev ? divisions : undefined });
       }
     }
   }
@@ -48,4 +52,31 @@ export function generateSlots(season: Season): Slot[] {
 
 export function slotsForDivision(slots: Slot[], divisionId: string): Slot[] {
   return slots.filter((s) => !s.divisions || s.divisions.includes(divisionId));
+}
+
+export function toMinutes(hhmm: string): number {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h! * 60 + m!;
+}
+
+export function fromMinutes(min: number): string {
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+}
+
+/** Do two games on the same date overlap (with an optional gap requirement)? */
+export function overlaps(aStart: string, aMinutes: number, bStart: string, bMinutes: number, bufferMinutes = 0): boolean {
+  const a0 = toMinutes(aStart), b0 = toMinutes(bStart);
+  return a0 < b0 + bMinutes + bufferMinutes && b0 < a0 + aMinutes + bufferMinutes;
+}
+
+export function pinMatches(
+  pin: { date?: string; start?: string; startMax?: string; fieldMatch?: string },
+  slot: Slot,
+  fieldLocation: (fieldId: string) => string,
+): boolean {
+  if (pin.date && slot.date !== pin.date) return false;
+  if (pin.start && slot.start !== pin.start) return false;
+  if (pin.startMax && toMinutes(slot.start) > toMinutes(pin.startMax)) return false;
+  if (pin.fieldMatch && slot.fieldId !== pin.fieldMatch && !fieldLocation(slot.fieldId).includes(pin.fieldMatch)) return false;
+  return true;
 }

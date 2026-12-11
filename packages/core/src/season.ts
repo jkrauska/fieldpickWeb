@@ -23,14 +23,19 @@ export const Field = z.object({
 export type Field = z.infer<typeof Field>;
 
 /** A recurring block of field time: on `weekday`s between dates, games start at `starts`. */
-export const AvailabilityTemplate = z.object({
-  fieldId: z.string(),
-  weekdays: z.array(weekday).min(1),
-  from: isoDate,
-  to: isoDate,
-  starts: z.array(hhmm).min(1),
-  divisions: z.array(z.string()).optional(), // restrict to these division ids
-});
+export const AvailabilityTemplate = z
+  .object({
+    fieldId: z.string(),
+    weekdays: z.array(weekday).min(1),
+    /** Either a date range… */
+    from: isoDate.optional(),
+    to: isoDate.optional(),
+    /** …or an explicit list of dates (one-off weeks, venue swaps). */
+    dates: z.array(isoDate).optional(),
+    starts: z.array(hhmm).min(1),
+    divisions: z.array(z.string()).optional(), // restrict to these division ids
+  })
+  .refine((t) => (t.from && t.to) || t.dates, { message: "availability needs from/to or dates" });
 export type AvailabilityTemplate = z.infer<typeof AvailabilityTemplate>;
 
 export const Division = z.object({
@@ -48,6 +53,36 @@ export const Team = z.object({
 });
 export type Team = z.infer<typeof Team>;
 
+/** Two teams that must not play at overlapping times (shared coach, siblings, …). */
+export const TeamLink = z.object({
+  a: z.string(),
+  b: z.string(),
+  kind: z.enum(["coach", "family", "other"]).default("coach"),
+  label: z.string().optional(),
+  /** Accepted overlap: kept for reporting but not enforced. */
+  relaxed: z.boolean().optional(),
+  /** Minutes needed between the two games (travel). */
+  bufferMinutes: z.number().int().nonnegative().optional(),
+});
+export type TeamLink = z.infer<typeof TeamLink>;
+
+/** Force a team's game count in matching slots: e.g. "Majors_09 plays at 09:00 on 9/13". */
+export const Pin = z.object({
+  team: z.string(),
+  date: isoDate.optional(),
+  start: hhmm.optional(),
+  startMax: hhmm.optional(),
+  /** Matches a field id exactly or a substring of its location ("Tepper"). */
+  fieldMatch: z.string().optional(),
+  op: z.enum(["==", "<=", ">="]),
+  n: z.number().int().nonnegative(),
+  why: z.string(),
+  /** request = a league ask; workaround = a hint added to help an older solver. */
+  kind: z.enum(["request", "workaround"]).default("request"),
+  enabled: z.boolean().default(true),
+});
+export type Pin = z.infer<typeof Pin>;
+
 export const Season = z.object({
   id: z.string(),
   leagueId: z.string(),
@@ -57,6 +92,11 @@ export const Season = z.object({
   availability: z.array(AvailabilityTemplate),
   divisions: z.array(Division),
   teams: z.array(Team),
+  links: z.array(TeamLink).default([]),
+  pins: z.array(Pin).default([]),
+  /** Groups of division ids solved together, in order. Missing divisions are appended. */
+  solvePlan: z.array(z.array(z.string())).optional(),
+  source: z.string().optional(),
 });
 export type Season = z.infer<typeof Season>;
 export type SeasonInput = z.input<typeof Season>;

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" aria-label="fieldpick foam finger">
+  <!-- "#1" foam finger: index finger raised at the side, three curled fingers, thumb across -->
+  <path id="hand" d="M30 138 L26 112 Q19 97 20 80 L20 63 Q20 52 30 50 Q32 42 41 41 Q46 34 55 36 L56 15 Q56 4 66 4 Q76 4 76 15 L76 73 Q83 85 81 101 Q79 119 74 138 Z" fill="#14a06b"/>
+  <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- white inline -->
+    <path d="M33 136 L29.5 112 Q23 97 24 80 L24 64 Q24 56 31.5 54.5 M60 38 L60 15.5 Q60 8.5 66 8.5 Q72 8.5 72 15.5 L72 74 Q78.5 85 77 101 Q75.5 118 71 136"/>
+    <!-- knuckle creases on the raised finger -->
+    <path d="M62.5 22 q3.5 1 7 0 M62.5 34 q3.5 1 7 0 M62 50 q4 1 8 0"/>
+    <!-- curled fingers (front to back) -->
+    <rect x="-5" y="-12.5" width="10" height="25" rx="5" transform="translate(33 66) rotate(-24)"/>
+    <rect x="-5" y="-13" width="10" height="26" rx="5" transform="translate(43 60) rotate(-24)"/>
+    <rect x="-5" y="-12.5" width="10" height="25" rx="5" transform="translate(53 54) rotate(-24)"/>
+    <!-- fingernails -->
+    <path d="M33 74 q2.5 -3 5 -1 l-1 4 q-3 1.5 -4 -3 Z M43 68.5 q2.5 -3 5 -1 l-1 4 q-3 1.5 -4 -3 Z"/>
+    <!-- thumb wrapped across the curled fingers -->
+    <path d="M75 72 Q67 61 54 61 Q47.5 61.5 48.5 66.5 Q49.5 70 55 69.5 L63 69"/>
+    <path d="M50.5 62.5 q2 3.5 0 5.5"/>
+  </g>
+</svg>
