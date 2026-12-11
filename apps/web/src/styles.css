@@ -213,3 +213,9 @@ main { padding: 0.5rem 0.9rem; }
 .phonegate p { margin: 0; color: #445; line-height: 1.4; }
 .phonegate a.go { display: block; width: 100%; padding: 0.6rem; border-radius: 8px; background: #1f5f3a; color: #fff; text-decoration: none; font-weight: 600; }
 .app[hidden] { display: none; }
+.seasonline { display: flex; align-items: center; gap: 0.4rem; }
+.seasonpick { font: inherit; font-weight: 700; color: #1f5f3a; border: 1px solid #cfd6cc; border-radius: 6px; padding: 0.1rem 0.3rem; background: #fff; }
+.dates .wk { display: inline-flex; align-items: stretch; gap: 1px; border: 1px solid #dde2da; border-radius: 6px; padding: 1px 2px; background: #fff; }
+.dates .wk > b { font-size: 0.62rem; color: #889; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 1px; }
+.dates .wk button { padding: 0.1rem 0.3rem; font-size: 0.72rem; border-radius: 4px; }
+.dates .wk small { font-size: 0.64rem; }

@@ -23,6 +23,13 @@ wrangler secret put SITE_PASSWORD      # production
 printf 'SITE_PASSWORD=pw1,pw2\nVIEWER_PASSWORD=pw3\n' > apps/web/.dev.vars   # local (gitignored); comma-separated lists
 ```
 
+### Seasons
+
+`src/seasons.ts` lists the seasons the app can open (lazy-loaded fixtures). The header's season menu
+switches seasons; the choice is kept in `?season=` and localStorage. Saved runs are per season.
+A season with a `published` schedule (Spring 2025) also offers **📋 Published schedule** in the
+runs menu, shown as a single pseudo-group so every view and the validator can score it.
+
 ### Roles
 
 | Password secret | Role | Can |

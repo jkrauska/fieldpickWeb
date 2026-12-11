@@ -1,4 +1,4 @@
-import { toMinutes, type Game, type Season, type Slot } from "@fieldpick/core";
+import { toMinutes, weekIndex, type Game, type Season, type Slot } from "@fieldpick/core";
 import { useMemo, useState } from "react";
 import type { DivColors } from "./colors.ts";
 import { useDivs } from "./Div.tsx";
@@ -18,7 +18,18 @@ const PX_PER_MIN = 1.6;
 
 export function FieldGrid({ season, slots, games, colors, flagged, focusTeam, setFocusTeam }: Props) {
   const dates = useMemo(() => [...new Set(slots.map((s) => s.date))].sort(), [slots]);
-  const [date, setDate] = useState(dates[0] ?? "");
+  const [picked, setDate] = useState("");
+  // a new season (or one still loading) may not have the picked date
+  const date = dates.includes(picked) ? picked : (dates[0] ?? "");
+  const weekStart = season.weekStart ?? dates[0] ?? "";
+  const weeks = useMemo(() => {
+    const m = new Map<number, string[]>();
+    for (const d of dates) {
+      const w = weekIndex(d, weekStart);
+      m.set(w, [...(m.get(w) ?? []), d]);
+    }
+    return [...m];
+  }, [dates, weekStart]);
   const divMin = new Map(season.divisions.map((d) => [d.id, d.gameMinutes]));
   const gameBySlot = new Map(games.map((g) => [g.slotId, g]));
   const { shown } = useDivs();
@@ -38,11 +49,16 @@ export function FieldGrid({ season, slots, games, colors, flagged, focusTeam, se
   return (
     <div>
       <div className="dates">
-        {dates.map((d, i) => (
-          <button key={d} className={d === date ? "on" : ""} onClick={() => setDate(d)}>
-            Wk {i + 1}
-            <small>{new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", weekday: "short", timeZone: "UTC" })}</small>
-          </button>
+        {weeks.map(([w, ds]) => (
+          <span key={w} className="wk">
+            <b>Wk {w + 1}</b>
+            {ds.map((d) => (
+              <button key={d} className={d === date ? "on" : ""} onClick={() => setDate(d)} title={d}>
+                {new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })}
+                <small>{new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "UTC" })}</small>
+              </button>
+            ))}
+          </span>
         ))}
         {focusTeam && (
           <button className="focus" onClick={() => setFocusTeam(null)} title="Clear team focus">

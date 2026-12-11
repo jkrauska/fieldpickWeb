@@ -286,7 +286,7 @@ for p in pins:
     p.setdefault("enabled", True)
 
 season = {
-    "id": "sfll-spring-2026",
+    "id": "spring-2026",
     "leagueId": "sfll",
     "name": "Spring 2026",
     "blackouts": sorted(d.isoformat() for d in blackouts),

@@ -48,6 +48,24 @@ model, HiGHS finds schedules without them, so the fixture imports them switched 
 - Polishing time-limited incumbents is required. Raw incumbents had objectives around 2M where the true value was 366.
 - Auto race width uses cores left idle by the dependency waves: violations 41 → 6 in one comparison.
 
+## Spring 2025 (`fixtures/spring-2025.json`)
+
+Built from the **published** schedule (jkrauska/fieldpick `sportsConnect.csv`, 505 games), since its
+solver inputs are gone (`tools/import-py/spring2025.py`):
+- slots are exactly the published games' times and fields;
+- Spring 2026's rules were tried as candidates, and `tools/fit-rules.ts` dropped any the published
+  schedule breaks.
+
+Only one needed loosening: Majors had a home/away gap of 2. Everything else (no back-to-back, 2 in 5/6
+days, ≤2 a week, ≤1 weeknight a week, every weekend, week 1) held in 2025 too.
+
+**Our solve:** all 9 divisions proven optimal, 505 games, 0 violations, 63 s (40 s/group).
+Its objective is 0: every team is inside its fair share at every field and of early starts.
+**The published schedule:** 58 team×field cells outside fair share (59 games off), and 1 team outside
+its early-start share. This isn't apples to apples: the published schedule also honoured coach
+links and requests that aren't in the CSV. The app shows it as "📋 Published schedule" next to the
+saved runs, so the two can be compared in every view.
+
 ## Spring 2026 (`fixtures/spring-2026.json`)
 
 ### Result: it solves completely

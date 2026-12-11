@@ -18,7 +18,7 @@ Context for coding agents (and humans). Read `plan.md` for the roadmap and `docs
 pnpm test                 # vitest (files run in parallel threads)
 pnpm typecheck
 pnpm bench:fall 20 0      # full Fall 2026 solve, parallel; args = seconds/group, race width (0 = auto)
-SEASON=spring-2026 pnpm bench:fall 40   # Spring 2026 (496 games, ~145 s); PLAN="A|B+C" overrides the plan
+SEASON=spring-2026 pnpm bench:fall 40   # Spring 2026 (496 games, ~145 s); also spring-2025 (~63 s); PLAN="A|B+C" overrides the plan
 pnpm dev                  # http://localhost:5173 (password from apps/web/.dev.vars)
 pnpm privacy              # PII/secret guard (also the pre-commit hook + CI)
 ```

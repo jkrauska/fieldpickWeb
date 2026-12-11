@@ -1,0 +1,3032 @@
+[
+{
+"slotId": "2025-03-01|APT|09:00",
+"divisionId": "TB",
+"home": "TB_04",
+"away": "TB_07"
+},
+{
+"slotId": "2025-03-01|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-03-01|KET|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-03-01|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_10",
+"away": "TB_03"
+},
+{
+"slotId": "2025-03-01|TEP|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-03-01|APT|10:30",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-03-01|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_14",
+"away": "TB_06"
+},
+{
+"slotId": "2025-03-01|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_13",
+"away": "TB_12"
+},
+{
+"slotId": "2025-03-01|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-03-01|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-03-01|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_11",
+"away": "TB_08"
+},
+{
+"slotId": "2025-03-01|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_05",
+"away": "TB_09"
+},
+{
+"slotId": "2025-03-01|APT|13:00",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-03-01|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_02",
+"away": "TB_01"
+},
+{
+"slotId": "2025-03-01|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-03-01|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-03-02|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_12",
+"away": "LF_03"
+},
+{
+"slotId": "2025-03-02|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_10",
+"away": "LF_05"
+},
+{
+"slotId": "2025-03-02|KET|14:00",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-03-02|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-03-08|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-03-08|KET|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-03-08|APT|09:00",
+"divisionId": "TB",
+"home": "TB_12",
+"away": "TB_04"
+},
+{
+"slotId": "2025-03-08|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-03-08|APT|10:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-03-08|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_05",
+"away": "TB_01"
+},
+{
+"slotId": "2025-03-08|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_08",
+"away": "TB_03"
+},
+{
+"slotId": "2025-03-08|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-03-08|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-03-08|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_09",
+"away": "TB_13"
+},
+{
+"slotId": "2025-03-08|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_10",
+"away": "TB_06"
+},
+{
+"slotId": "2025-03-08|APT|13:00",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-03-08|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_14",
+"away": "TB_02"
+},
+{
+"slotId": "2025-03-08|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-03-08|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-03-09|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_05",
+"away": "UF_02"
+},
+{
+"slotId": "2025-03-09|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_03",
+"away": "UF_07"
+},
+{
+"slotId": "2025-03-09|SR|09:00",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-03-09|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-03-09|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-03-09|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_04",
+"away": "LF_05"
+},
+{
+"slotId": "2025-03-09|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-03-09|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_11",
+"away": "LF_06"
+},
+{
+"slotId": "2025-03-09|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-03-09|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-03-09|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_06",
+"away": "UF_11"
+},
+{
+"slotId": "2025-03-09|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_09",
+"away": "UF_01"
+},
+{
+"slotId": "2025-03-09|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_12",
+"away": "LF_10"
+},
+{
+"slotId": "2025-03-09|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_09",
+"away": "LF_07"
+},
+{
+"slotId": "2025-03-09|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-03-09|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-03-09|TEP|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-03-09|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-03-09|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_10",
+"away": "UF_08"
+},
+{
+"slotId": "2025-03-09|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_04",
+"away": "UF_12"
+},
+{
+"slotId": "2025-03-09|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_08",
+"away": "LF_03"
+},
+{
+"slotId": "2025-03-09|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_02",
+"away": "LF_01"
+},
+{
+"slotId": "2025-03-09|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_01",
+"away": "Challenger_04"
+},
+{
+"slotId": "2025-03-09|KET|14:00",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-03-09|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_03",
+"away": "Challenger_02"
+},
+{
+"slotId": "2025-03-09|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-03-09|KET|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-03-11|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-03-11|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-03-11|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-03-12|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-03-12|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-03-12|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-03-12|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-03-13|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-03-13|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-03-13|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-03-13|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-03-13|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-03-13|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-03-14|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-03-14|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-03-14|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-03-15|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-03-15|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_08",
+"away": "TB_14"
+},
+{
+"slotId": "2025-03-15|KET|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-03-15|APT|09:00",
+"divisionId": "TB",
+"home": "TB_02",
+"away": "TB_13"
+},
+{
+"slotId": "2025-03-15|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-03-15|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_09",
+"away": "TB_01"
+},
+{
+"slotId": "2025-03-15|APT|10:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-03-15|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_10",
+"away": "TB_05"
+},
+{
+"slotId": "2025-03-15|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-03-15|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-03-15|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_04",
+"away": "TB_03"
+},
+{
+"slotId": "2025-03-15|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_12",
+"away": "TB_07"
+},
+{
+"slotId": "2025-03-15|APT|13:00",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-03-15|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_06",
+"away": "TB_11"
+},
+{
+"slotId": "2025-03-15|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-03-15|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-03-15|KET|16:30",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-03-16|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_09",
+"away": "UF_07"
+},
+{
+"slotId": "2025-03-16|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_11",
+"away": "UF_12"
+},
+{
+"slotId": "2025-03-16|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-03-16|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_04",
+"away": "LF_10"
+},
+{
+"slotId": "2025-03-16|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-03-16|KET|09:00",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-03-16|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_08",
+"away": "LF_06"
+},
+{
+"slotId": "2025-03-16|SR|09:00",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-03-16|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-03-16|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-03-16|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_01",
+"away": "UF_10"
+},
+{
+"slotId": "2025-03-16|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_06",
+"away": "UF_02"
+},
+{
+"slotId": "2025-03-16|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_02",
+"away": "LF_09"
+},
+{
+"slotId": "2025-03-16|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_12",
+"away": "LF_07"
+},
+{
+"slotId": "2025-03-16|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-03-16|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-03-16|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-03-16|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-03-16|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_05",
+"away": "UF_08"
+},
+{
+"slotId": "2025-03-16|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_03",
+"away": "UF_04"
+},
+{
+"slotId": "2025-03-16|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_03",
+"away": "LF_11"
+},
+{
+"slotId": "2025-03-16|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_05",
+"away": "LF_01"
+},
+{
+"slotId": "2025-03-16|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_03",
+"away": "Challenger_04"
+},
+{
+"slotId": "2025-03-16|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_02",
+"away": "Challenger_01"
+},
+{
+"slotId": "2025-03-16|KET|14:00",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-03-16|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-03-16|KET|16:30",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-03-18|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-03-18|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-03-19|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-03-19|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-03-19|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-03-19|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-03-20|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-03-20|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-03-20|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-03-20|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-03-20|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-03-21|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-03-21|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-03-21|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-03-22|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-03-22|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-03-22|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-03-22|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_01",
+"away": "TB_12"
+},
+{
+"slotId": "2025-03-22|APT|09:00",
+"divisionId": "TB",
+"home": "TB_03",
+"away": "TB_05"
+},
+{
+"slotId": "2025-03-22|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_08",
+"away": "TB_13"
+},
+{
+"slotId": "2025-03-22|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_06",
+"away": "TB_02"
+},
+{
+"slotId": "2025-03-22|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-03-22|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-03-22|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_14",
+"away": "TB_04"
+},
+{
+"slotId": "2025-03-22|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_11",
+"away": "TB_10"
+},
+{
+"slotId": "2025-03-22|APT|13:00",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-03-22|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_07",
+"away": "TB_09"
+},
+{
+"slotId": "2025-03-22|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-03-22|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-03-22|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-03-22|KET|16:30",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-03-23|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_03",
+"away": "UF_11"
+},
+{
+"slotId": "2025-03-23|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_10",
+"away": "UF_05"
+},
+{
+"slotId": "2025-03-23|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_08",
+"away": "LF_04"
+},
+{
+"slotId": "2025-03-23|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-03-23|SR|09:00",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-03-23|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_05",
+"away": "LF_12"
+},
+{
+"slotId": "2025-03-23|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-03-23|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-03-23|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-03-23|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-03-23|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_06",
+"away": "UF_07"
+},
+{
+"slotId": "2025-03-23|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_08",
+"away": "UF_12"
+},
+{
+"slotId": "2025-03-23|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_07",
+"away": "LF_11"
+},
+{
+"slotId": "2025-03-23|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_06",
+"away": "LF_02"
+},
+{
+"slotId": "2025-03-23|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-03-23|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-03-23|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-03-23|TEP|11:30",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-03-23|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_04",
+"away": "UF_09"
+},
+{
+"slotId": "2025-03-23|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_02",
+"away": "UF_01"
+},
+{
+"slotId": "2025-03-23|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_01",
+"away": "LF_10"
+},
+{
+"slotId": "2025-03-23|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_03",
+"away": "LF_09"
+},
+{
+"slotId": "2025-03-23|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_02",
+"away": "Challenger_04"
+},
+{
+"slotId": "2025-03-23|KET|14:00",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-03-23|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_03",
+"away": "Challenger_01"
+},
+{
+"slotId": "2025-03-23|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-03-23|KET|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-03-25|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-03-25|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-03-25|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-03-26|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-03-26|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-03-26|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-03-26|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-03-27|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-03-27|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-03-27|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-03-27|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-03-27|FSN|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-03-28|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-03-28|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-03-28|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-03-29|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-03-29|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-03-29|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-03-29|APT|09:00",
+"divisionId": "TB",
+"home": "TB_01",
+"away": "TB_10"
+},
+{
+"slotId": "2025-03-29|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_07",
+"away": "TB_13"
+},
+{
+"slotId": "2025-03-29|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_14",
+"away": "TB_12"
+},
+{
+"slotId": "2025-03-29|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-03-29|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-03-29|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_06",
+"away": "TB_05"
+},
+{
+"slotId": "2025-03-29|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_02",
+"away": "TB_04"
+},
+{
+"slotId": "2025-03-29|APT|13:00",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-03-29|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_11",
+"away": "TB_09"
+},
+{
+"slotId": "2025-03-29|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-03-29|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-03-29|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-03-29|KET|16:30",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-03-30|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_10",
+"away": "UF_06"
+},
+{
+"slotId": "2025-03-30|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_04",
+"away": "UF_11"
+},
+{
+"slotId": "2025-03-30|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-03-30|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-03-30|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_02",
+"away": "LF_10"
+},
+{
+"slotId": "2025-03-30|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-03-30|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-03-30|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_05",
+"away": "LF_07"
+},
+{
+"slotId": "2025-03-30|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-03-30|SR|09:00",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-03-30|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_05",
+"away": "UF_09"
+},
+{
+"slotId": "2025-03-30|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_03",
+"away": "UF_02"
+},
+{
+"slotId": "2025-03-30|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_12",
+"away": "LF_06"
+},
+{
+"slotId": "2025-03-30|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_03",
+"away": "LF_04"
+},
+{
+"slotId": "2025-03-30|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-03-30|TEP|11:30",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-03-30|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-03-30|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-03-30|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_12",
+"away": "UF_07"
+},
+{
+"slotId": "2025-03-30|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_08",
+"away": "UF_01"
+},
+{
+"slotId": "2025-03-30|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_01",
+"away": "LF_08"
+},
+{
+"slotId": "2025-03-30|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_09",
+"away": "LF_11"
+},
+{
+"slotId": "2025-03-30|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_01",
+"away": "Challenger_03"
+},
+{
+"slotId": "2025-03-30|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_04",
+"away": "Challenger_02"
+},
+{
+"slotId": "2025-03-30|KET|14:00",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-03-30|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-03-30|KET|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-04-01|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-04-01|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-04-01|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-04-02|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-04-02|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-04-02|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-04-02|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-04-03|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-04-03|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-04-03|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-04-03|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-04-03|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-04-03|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-04-04|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-04-04|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-04-04|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-04-05|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_11",
+"away": "LF_02"
+},
+{
+"slotId": "2025-04-05|KET|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-04-05|APT|09:00",
+"divisionId": "UF",
+"home": "UF_06",
+"away": "UF_04"
+},
+{
+"slotId": "2025-04-05|TEP|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-04-05|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-04-05|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_07",
+"away": "LF_08"
+},
+{
+"slotId": "2025-04-05|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_02",
+"away": "TB_08"
+},
+{
+"slotId": "2025-04-05|APT|11:00",
+"divisionId": "UF",
+"home": "UF_12",
+"away": "UF_01"
+},
+{
+"slotId": "2025-04-05|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-04-05|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-04-05|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_13",
+"away": "TB_03"
+},
+{
+"slotId": "2025-04-05|LAR|13:00",
+"divisionId": "UF",
+"home": "UF_07",
+"away": "UF_05"
+},
+{
+"slotId": "2025-04-05|APT|13:00",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-04-05|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_AL_03"
+},
+{
+"slotId": "2025-04-05|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-04-05|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-04-05|KET|16:30",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-04-06|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_04",
+"away": "Challenger_02"
+},
+{
+"slotId": "2025-04-06|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_01",
+"away": "Challenger_03"
+},
+{
+"slotId": "2025-04-08|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-08|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-04-08|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-04-09|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-04-09|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-04-09|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-04-09|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-04-10|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-04-10|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-04-10|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-04-10|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-04-10|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_AL_02"
+},
+{
+"slotId": "2025-04-10|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-04-11|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-04-11|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-04-11|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-04-11|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-04-12|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-04-12|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-04-12|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-04-12|APT|09:00",
+"divisionId": "TB",
+"home": "TB_07",
+"away": "TB_14"
+},
+{
+"slotId": "2025-04-12|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_09",
+"away": "TB_04"
+},
+{
+"slotId": "2025-04-12|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_08",
+"away": "TB_10"
+},
+{
+"slotId": "2025-04-12|APT|10:30",
+"divisionId": "RK",
+"home": "Rookie_NL_08",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-04-12|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_13",
+"away": "TB_01"
+},
+{
+"slotId": "2025-04-12|KET|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_10",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-04-12|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-04-12|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_05",
+"away": "TB_02"
+},
+{
+"slotId": "2025-04-12|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_06",
+"away": "TB_12"
+},
+{
+"slotId": "2025-04-12|APT|13:00",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_NL_10"
+},
+{
+"slotId": "2025-04-12|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_03",
+"away": "TB_11"
+},
+{
+"slotId": "2025-04-12|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-04-12|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-04-12|KET|16:30",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-04-13|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_10",
+"away": "UF_12"
+},
+{
+"slotId": "2025-04-13|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_01",
+"away": "UF_05"
+},
+{
+"slotId": "2025-04-13|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_09",
+"away": "LF_12"
+},
+{
+"slotId": "2025-04-13|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-04-13|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-04-13|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_01",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-04-13|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_10",
+"away": "LF_07"
+},
+{
+"slotId": "2025-04-13|SR|09:00",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-04-13|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-04-13|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_AL_03",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-04-13|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_07",
+"away": "UF_02"
+},
+{
+"slotId": "2025-04-13|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_11",
+"away": "UF_09"
+},
+{
+"slotId": "2025-04-13|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_04",
+"away": "LF_11"
+},
+{
+"slotId": "2025-04-13|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_08",
+"away": "LF_02"
+},
+{
+"slotId": "2025-04-13|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_02",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-04-13|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-04-13|TEP|11:30",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-04-13|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-04-13|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_08",
+"away": "UF_04"
+},
+{
+"slotId": "2025-04-13|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_06",
+"away": "UF_03"
+},
+{
+"slotId": "2025-04-13|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_06",
+"away": "LF_05"
+},
+{
+"slotId": "2025-04-13|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_03",
+"away": "LF_01"
+},
+{
+"slotId": "2025-04-13|KET|14:00",
+"divisionId": "AA",
+"home": "AA_NL_06",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-04-13|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_03",
+"away": "Challenger_02"
+},
+{
+"slotId": "2025-04-13|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_01",
+"away": "Challenger_04"
+},
+{
+"slotId": "2025-04-13|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-04-13|KET|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-04-15|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-04-15|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_06",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-04-16|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-16|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_NL_06"
+},
+{
+"slotId": "2025-04-16|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-04-16|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-04-17|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-04-17|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-04-17|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-04-17|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-04-17|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_AL_05"
+},
+{
+"slotId": "2025-04-17|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-04-18|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-04-18|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-04-18|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-04-18|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_AL_04",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-04-19|KET|09:00",
+"divisionId": "MJ",
+"home": "Majors_AL_05",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-04-19|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-19|APT|09:00",
+"divisionId": "UF",
+"home": "UF_02",
+"away": "UF_09"
+},
+{
+"slotId": "2025-04-19|TEP|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_06",
+"away": "AAA_NL_07"
+},
+{
+"slotId": "2025-04-19|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_01",
+"away": "LF_09"
+},
+{
+"slotId": "2025-04-19|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_08",
+"away": "TB_01"
+},
+{
+"slotId": "2025-04-19|APT|11:00",
+"divisionId": "UF",
+"home": "UF_03",
+"away": "UF_10"
+},
+{
+"slotId": "2025-04-19|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_06",
+"away": "LF_04"
+},
+{
+"slotId": "2025-04-19|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_07",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-04-19|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-04-19|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_11",
+"away": "TB_07"
+},
+{
+"slotId": "2025-04-19|APT|13:00",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-04-19|LAR|13:00",
+"divisionId": "UF",
+"home": "UF_11",
+"away": "UF_08"
+},
+{
+"slotId": "2025-04-19|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_AL_03"
+},
+{
+"slotId": "2025-04-19|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_AL_02"
+},
+{
+"slotId": "2025-04-19|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-04-19|KET|16:30",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_NL_09"
+},
+{
+"slotId": "2025-04-22|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_NL_05"
+},
+{
+"slotId": "2025-04-22|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-04-22|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-04-23|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_01",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-04-23|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-23|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_NL_10"
+},
+{
+"slotId": "2025-04-23|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_AL_01"
+},
+{
+"slotId": "2025-04-24|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_NL_08",
+"away": "AA_NL_10"
+},
+{
+"slotId": "2025-04-24|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-04-24|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-04-24|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_AL_01",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-04-24|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_08",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-04-24|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-04-25|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_08",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-04-25|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_AL_03"
+},
+{
+"slotId": "2025-04-25|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_NL_06"
+},
+{
+"slotId": "2025-04-25|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-04-26|APT|09:00",
+"divisionId": "TB",
+"home": "TB_02",
+"away": "TB_11"
+},
+{
+"slotId": "2025-04-26|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_NL_07"
+},
+{
+"slotId": "2025-04-26|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_10",
+"away": "TB_09"
+},
+{
+"slotId": "2025-04-26|MOD4|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_04",
+"away": "Juniors_AL_02"
+},
+{
+"slotId": "2025-04-26|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-04-26|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_06",
+"away": "TB_08"
+},
+{
+"slotId": "2025-04-26|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_04",
+"away": "TB_05"
+},
+{
+"slotId": "2025-04-26|TEP|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_04",
+"away": "Rookie_NL_09"
+},
+{
+"slotId": "2025-04-26|KET|11:30",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_AL_01"
+},
+{
+"slotId": "2025-04-26|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_03",
+"away": "TB_12"
+},
+{
+"slotId": "2025-04-26|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_13",
+"away": "TB_14"
+},
+{
+"slotId": "2025-04-26|APT|13:00",
+"divisionId": "RK",
+"home": "Rookie_AL_03",
+"away": "Rookie_AL_02"
+},
+{
+"slotId": "2025-04-26|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_01",
+"away": "TB_07"
+},
+{
+"slotId": "2025-04-26|KET|14:00",
+"divisionId": "RK",
+"home": "Rookie_NL_10",
+"away": "Rookie_NL_07"
+},
+{
+"slotId": "2025-04-26|TEP|14:00",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-04-26|TEP|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_AL_02"
+},
+{
+"slotId": "2025-04-26|KET|16:30",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_NL_08"
+},
+{
+"slotId": "2025-04-27|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_09",
+"away": "UF_08"
+},
+{
+"slotId": "2025-04-27|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_12",
+"away": "UF_06"
+},
+{
+"slotId": "2025-04-27|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_06",
+"away": "LF_01"
+},
+{
+"slotId": "2025-04-27|KET|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-04-27|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_07",
+"away": "LF_03"
+},
+{
+"slotId": "2025-04-27|WSD1|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-04-27|SR|09:00",
+"divisionId": "AA",
+"home": "AA_AL_03",
+"away": "AA_NL_07"
+},
+{
+"slotId": "2025-04-27|PGM|09:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-27|WSD3|09:00",
+"divisionId": "AAA",
+"home": "AAA_AL_02",
+"away": "AAA_AL_05"
+},
+{
+"slotId": "2025-04-27|TEP|09:00",
+"divisionId": "MJ",
+"home": "Majors_NL_09",
+"away": "Majors_NL_08"
+},
+{
+"slotId": "2025-04-27|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_02",
+"away": "UF_04"
+},
+{
+"slotId": "2025-04-27|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_07",
+"away": "UF_10"
+},
+{
+"slotId": "2025-04-27|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_10",
+"away": "LF_08"
+},
+{
+"slotId": "2025-04-27|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_05",
+"away": "LF_11"
+},
+{
+"slotId": "2025-04-27|KET|11:30",
+"divisionId": "RK",
+"home": "Rookie_AL_05",
+"away": "Rookie_AL_01"
+},
+{
+"slotId": "2025-04-27|TEP|11:30",
+"divisionId": "AAA",
+"home": "AAA_AL_04",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-04-27|WSD3|11:30",
+"divisionId": "AA",
+"home": "AA_NL_09",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-04-27|SR|11:30",
+"divisionId": "RK",
+"home": "Rookie_NL_06",
+"away": "Rookie_NL_08"
+},
+{
+"slotId": "2025-04-27|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_01",
+"away": "UF_03"
+},
+{
+"slotId": "2025-04-27|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_11",
+"away": "UF_05"
+},
+{
+"slotId": "2025-04-27|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_09",
+"away": "LF_04"
+},
+{
+"slotId": "2025-04-27|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_02",
+"away": "LF_12"
+},
+{
+"slotId": "2025-04-27|KET|14:00",
+"divisionId": "AA",
+"home": "AA_NL_10",
+"away": "AA_AL_04"
+},
+{
+"slotId": "2025-04-27|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_04",
+"away": "Challenger_03"
+},
+{
+"slotId": "2025-04-27|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_02",
+"away": "Challenger_01"
+},
+{
+"slotId": "2025-04-27|TEP|16:00",
+"divisionId": "MJ",
+"home": "Majors_AL_03",
+"away": "Majors_AL_05"
+},
+{
+"slotId": "2025-04-27|KET|16:30",
+"divisionId": "MJ",
+"home": "Majors_AL_04",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-04-29|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_06",
+"away": "Juniors_NL_04"
+},
+{
+"slotId": "2025-04-29|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_10",
+"away": "Majors_NL_06"
+},
+{
+"slotId": "2025-04-29|KET|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_02",
+"away": "Majors_AL_03"
+},
+{
+"slotId": "2025-04-30|MCC|17:00",
+"divisionId": "JR",
+"home": "Juniors_AL_02",
+"away": "Juniors_AL_03"
+},
+{
+"slotId": "2025-04-30|CAD2|17:00",
+"divisionId": "JR",
+"home": "Juniors_NL_05",
+"away": "Juniors_AL_01"
+},
+{
+"slotId": "2025-04-30|TEP|17:30",
+"divisionId": "MJ",
+"home": "Majors_AL_01",
+"away": "Majors_AL_04"
+},
+{
+"slotId": "2025-04-30|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_07",
+"away": "AAA_NL_10"
+},
+{
+"slotId": "2025-05-01|KET|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_05",
+"away": "AAA_AL_01"
+},
+{
+"slotId": "2025-05-01|BBD2|17:30",
+"divisionId": "RK",
+"home": "Rookie_AL_01",
+"away": "Rookie_AL_04"
+},
+{
+"slotId": "2025-05-01|SSD1|17:30",
+"divisionId": "AA",
+"home": "AA_NL_07",
+"away": "AA_NL_06"
+},
+{
+"slotId": "2025-05-01|FSN|17:30",
+"divisionId": "AA",
+"home": "AA_AL_05",
+"away": "AA_NL_08"
+},
+{
+"slotId": "2025-05-01|FSS|17:30",
+"divisionId": "RK",
+"home": "Rookie_NL_09",
+"away": "Rookie_AL_05"
+},
+{
+"slotId": "2025-05-01|TEP|17:30",
+"divisionId": "AAA",
+"home": "AAA_AL_03",
+"away": "AAA_AL_04"
+},
+{
+"slotId": "2025-05-02|SSD2|17:30",
+"divisionId": "AA",
+"home": "AA_AL_02",
+"away": "AA_NL_09"
+},
+{
+"slotId": "2025-05-02|SSD1|17:30",
+"divisionId": "MJ",
+"home": "Majors_NL_07",
+"away": "Majors_NL_09"
+},
+{
+"slotId": "2025-05-02|FSN|17:30",
+"divisionId": "AAA",
+"home": "AAA_NL_09",
+"away": "AAA_NL_06"
+},
+{
+"slotId": "2025-05-03|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_12",
+"away": "TB_11"
+},
+{
+"slotId": "2025-05-03|APT|09:00",
+"divisionId": "TB",
+"home": "TB_13",
+"away": "TB_06"
+},
+{
+"slotId": "2025-05-03|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_04",
+"away": "TB_10"
+},
+{
+"slotId": "2025-05-03|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_09",
+"away": "TB_08"
+},
+{
+"slotId": "2025-05-03|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_05",
+"away": "TB_07"
+},
+{
+"slotId": "2025-05-03|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_03",
+"away": "TB_14"
+},
+{
+"slotId": "2025-05-04|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_07",
+"away": "UF_04"
+},
+{
+"slotId": "2025-05-04|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_11",
+"away": "UF_01"
+},
+{
+"slotId": "2025-05-04|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_02",
+"away": "LF_03"
+},
+{
+"slotId": "2025-05-04|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_09",
+"away": "LF_05"
+},
+{
+"slotId": "2025-05-04|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_05",
+"away": "UF_06"
+},
+{
+"slotId": "2025-05-04|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_10",
+"away": "UF_02"
+},
+{
+"slotId": "2025-05-04|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_01",
+"away": "LF_07"
+},
+{
+"slotId": "2025-05-04|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_10",
+"away": "LF_06"
+},
+{
+"slotId": "2025-05-04|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_08",
+"away": "UF_03"
+},
+{
+"slotId": "2025-05-04|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_12",
+"away": "UF_09"
+},
+{
+"slotId": "2025-05-04|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_11",
+"away": "LF_08"
+},
+{
+"slotId": "2025-05-04|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_04",
+"away": "LF_12"
+},
+{
+"slotId": "2025-05-04|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_03",
+"away": "Challenger_02"
+},
+{
+"slotId": "2025-05-04|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_01",
+"away": "Challenger_04"
+},
+{
+"slotId": "2025-05-10|APT|09:00",
+"divisionId": "TB",
+"home": "TB_03",
+"away": "TB_02"
+},
+{
+"slotId": "2025-05-10|LAR|09:00",
+"divisionId": "TB",
+"home": "TB_05",
+"away": "TB_08"
+},
+{
+"slotId": "2025-05-10|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_04",
+"away": "TB_13"
+},
+{
+"slotId": "2025-05-10|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_14",
+"away": "TB_09"
+},
+{
+"slotId": "2025-05-10|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_01",
+"away": "TB_11"
+},
+{
+"slotId": "2025-05-10|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_07",
+"away": "TB_06"
+},
+{
+"slotId": "2025-05-10|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_12",
+"away": "TB_10"
+},
+{
+"slotId": "2025-05-11|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_01",
+"away": "UF_06"
+},
+{
+"slotId": "2025-05-11|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_02",
+"away": "UF_08"
+},
+{
+"slotId": "2025-05-11|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_12",
+"away": "LF_08"
+},
+{
+"slotId": "2025-05-11|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_11",
+"away": "LF_01"
+},
+{
+"slotId": "2025-05-11|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_07",
+"away": "UF_11"
+},
+{
+"slotId": "2025-05-11|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_09",
+"away": "UF_10"
+},
+{
+"slotId": "2025-05-11|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_05",
+"away": "LF_03"
+},
+{
+"slotId": "2025-05-11|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_07",
+"away": "LF_06"
+},
+{
+"slotId": "2025-05-11|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_04",
+"away": "UF_05"
+},
+{
+"slotId": "2025-05-11|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_12",
+"away": "UF_03"
+},
+{
+"slotId": "2025-05-11|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_10",
+"away": "LF_09"
+},
+{
+"slotId": "2025-05-11|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_04",
+"away": "LF_02"
+},
+{
+"slotId": "2025-05-11|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_02",
+"away": "Challenger_03"
+},
+{
+"slotId": "2025-05-11|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_04",
+"away": "Challenger_01"
+},
+{
+"slotId": "2025-05-17|APT|09:00",
+"divisionId": "TB",
+"home": "TB_09",
+"away": "TB_06"
+},
+{
+"slotId": "2025-05-17|LAR|10:30",
+"divisionId": "TB",
+"home": "TB_10",
+"away": "TB_14"
+},
+{
+"slotId": "2025-05-17|PGP|11:00",
+"divisionId": "TB",
+"home": "TB_01",
+"away": "TB_04"
+},
+{
+"slotId": "2025-05-17|LAR|12:00",
+"divisionId": "TB",
+"home": "TB_12",
+"away": "TB_02"
+},
+{
+"slotId": "2025-05-17|PGP|12:30",
+"divisionId": "TB",
+"home": "TB_11",
+"away": "TB_05"
+},
+{
+"slotId": "2025-05-17|LAR|13:30",
+"divisionId": "TB",
+"home": "TB_07",
+"away": "TB_03"
+},
+{
+"slotId": "2025-05-18|FSN|08:00",
+"divisionId": "UF",
+"home": "UF_09",
+"away": "UF_03"
+},
+{
+"slotId": "2025-05-18|FSS|08:00",
+"divisionId": "UF",
+"home": "UF_08",
+"away": "UF_06"
+},
+{
+"slotId": "2025-05-18|RSD1|09:00",
+"divisionId": "LF",
+"home": "LF_11",
+"away": "LF_12"
+},
+{
+"slotId": "2025-05-18|LAR|09:00",
+"divisionId": "LF",
+"home": "LF_03",
+"away": "LF_10"
+},
+{
+"slotId": "2025-05-18|FSN|10:00",
+"divisionId": "UF",
+"home": "UF_04",
+"away": "UF_10"
+},
+{
+"slotId": "2025-05-18|FSS|10:00",
+"divisionId": "UF",
+"home": "UF_05",
+"away": "UF_12"
+},
+{
+"slotId": "2025-05-18|LAR|11:00",
+"divisionId": "LF",
+"home": "LF_08",
+"away": "LF_05"
+},
+{
+"slotId": "2025-05-18|RSD1|11:00",
+"divisionId": "LF",
+"home": "LF_01",
+"away": "LF_04"
+},
+{
+"slotId": "2025-05-18|FSN|12:00",
+"divisionId": "UF",
+"home": "UF_01",
+"away": "UF_07"
+},
+{
+"slotId": "2025-05-18|FSS|12:00",
+"divisionId": "UF",
+"home": "UF_02",
+"away": "UF_11"
+},
+{
+"slotId": "2025-05-18|RSD1|13:00",
+"divisionId": "LF",
+"home": "LF_06",
+"away": "LF_09"
+},
+{
+"slotId": "2025-05-18|LAR|13:00",
+"divisionId": "LF",
+"home": "LF_07",
+"away": "LF_02"
+},
+{
+"slotId": "2025-05-18|TEP|14:00",
+"divisionId": "CH",
+"home": "Challenger_02",
+"away": "Challenger_01"
+},
+{
+"slotId": "2025-05-18|RIO|14:00",
+"divisionId": "CH",
+"home": "Challenger_04",
+"away": "Challenger_03"
+}
+]

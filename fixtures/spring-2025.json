@@ -1,0 +1,2439 @@
+{
+ "id": "spring-2025",
+ "leagueId": "sfll",
+ "name": "Spring 2025",
+ "blackouts": [],
+ "weekStart": "2025-03-01",
+ "fields": [
+  {
+   "id": "APT",
+   "location": "Aptos",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "BBD2",
+   "location": "Balboa",
+   "name": "D2",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "CAD2",
+   "location": "Crocker Amazon",
+   "name": "D2",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "FSN",
+   "location": "Fort Scott",
+   "name": "North Diamond",
+   "region": "SF",
+   "quality": "bad"
+  },
+  {
+   "id": "FSS",
+   "location": "Fort Scott",
+   "name": "South Diamond",
+   "region": "SF",
+   "quality": "bad"
+  },
+  {
+   "id": "KET",
+   "location": "Ketcham",
+   "name": "Field 1",
+   "region": "TI",
+   "quality": "ok"
+  },
+  {
+   "id": "LAR",
+   "location": "Larsen",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "MCC",
+   "location": "McCoppin",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "MOD4",
+   "location": "Moscone",
+   "name": "D4",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "PGM",
+   "location": "Paul Goode",
+   "name": "Main",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "PGP",
+   "location": "Paul Goode",
+   "name": "Practice",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "RIO",
+   "location": "Riordan",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "RSD1",
+   "location": "Rossi",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "SR",
+   "location": "Sunset Rec",
+   "name": "Diamond",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "SSD1",
+   "location": "South Sunset",
+   "name": "Diamond 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "SSD2",
+   "location": "South Sunset",
+   "name": "Diamond 2",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "TEP",
+   "location": "Tepper",
+   "name": "Field 1",
+   "region": "TI",
+   "quality": "good"
+  },
+  {
+   "id": "WSD1",
+   "location": "West Sunset",
+   "name": "Field 1",
+   "region": "SF",
+   "quality": "ok"
+  },
+  {
+   "id": "WSD3",
+   "location": "West Sunset",
+   "name": "Field 3",
+   "region": "SF",
+   "quality": "good"
+  }
+ ],
+ "availability": [
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "13:00"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-04-12"
+   ],
+   "starts": [
+    "10:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-22",
+    "2025-04-12",
+    "2025-04-26"
+   ],
+   "starts": [
+    "13:00"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "APT",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "BBD2",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-03-20",
+    "2025-03-27",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "CAD2",
+   "weekdays": [
+    "Wed"
+   ],
+   "dates": [
+    "2025-03-12",
+    "2025-03-19",
+    "2025-03-26",
+    "2025-04-02",
+    "2025-04-09",
+    "2025-04-16",
+    "2025-04-23",
+    "2025-04-30"
+   ],
+   "starts": [
+    "17:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-03-20",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Fri"
+   ],
+   "dates": [
+    "2025-03-14",
+    "2025-03-21",
+    "2025-04-04",
+    "2025-04-11",
+    "2025-04-18",
+    "2025-04-25",
+    "2025-05-02"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-27"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "08:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "10:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "FSN",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Fri"
+   ],
+   "dates": [
+    "2025-03-28",
+    "2025-04-11",
+    "2025-04-18",
+    "2025-04-25"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-03-20",
+    "2025-03-27",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "08:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "10:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "FSS",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-16"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-26"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-02",
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-22",
+    "2025-04-12"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-16"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-23"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-15",
+    "2025-04-05",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-16"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Tue"
+   ],
+   "dates": [
+    "2025-03-11",
+    "2025-03-25",
+    "2025-04-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Wed"
+   ],
+   "dates": [
+    "2025-04-30"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Tue"
+   ],
+   "dates": [
+    "2025-04-08",
+    "2025-04-22",
+    "2025-04-29"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Wed"
+   ],
+   "dates": [
+    "2025-03-12",
+    "2025-03-19",
+    "2025-03-26",
+    "2025-04-02",
+    "2025-04-09",
+    "2025-04-16",
+    "2025-04-23"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "KET",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-29"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-02",
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "13:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-04-12",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "10:30"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "12:00"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "13:30"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "LAR",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "13:00"
+   ],
+   "divisions": [
+    "UF"
+   ]
+  },
+  {
+   "fieldId": "MCC",
+   "weekdays": [
+    "Tue"
+   ],
+   "dates": [
+    "2025-03-11",
+    "2025-03-18",
+    "2025-03-25",
+    "2025-04-01",
+    "2025-04-08",
+    "2025-04-15",
+    "2025-04-22",
+    "2025-04-29"
+   ],
+   "starts": [
+    "17:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "MCC",
+   "weekdays": [
+    "Wed"
+   ],
+   "dates": [
+    "2025-03-12",
+    "2025-03-19",
+    "2025-03-26",
+    "2025-04-02",
+    "2025-04-09",
+    "2025-04-16",
+    "2025-04-23",
+    "2025-04-30"
+   ],
+   "starts": [
+    "17:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "MOD4",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "PGM",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "PGP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "PGP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26",
+    "2025-05-03",
+    "2025-05-10",
+    "2025-05-17"
+   ],
+   "starts": [
+    "12:30"
+   ],
+   "divisions": [
+    "TB"
+   ]
+  },
+  {
+   "fieldId": "RIO",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-06",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "CH"
+   ]
+  },
+  {
+   "fieldId": "RSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "RSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "11:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "RSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-02",
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "13:00"
+   ],
+   "divisions": [
+    "LF"
+   ]
+  },
+  {
+   "fieldId": "SR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "SR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-16"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "SR",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "SSD1",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-03-20",
+    "2025-03-27",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "SSD1",
+   "weekdays": [
+    "Fri"
+   ],
+   "dates": [
+    "2025-03-14",
+    "2025-03-21",
+    "2025-03-28",
+    "2025-04-04",
+    "2025-04-11",
+    "2025-04-18",
+    "2025-04-25",
+    "2025-05-02"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "SSD2",
+   "weekdays": [
+    "Fri"
+   ],
+   "dates": [
+    "2025-03-14",
+    "2025-03-21",
+    "2025-03-28",
+    "2025-04-04",
+    "2025-04-11",
+    "2025-04-18",
+    "2025-04-25",
+    "2025-05-02"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-23"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-04-05",
+    "2025-04-19"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Thu"
+   ],
+   "dates": [
+    "2025-03-13",
+    "2025-03-20",
+    "2025-03-27",
+    "2025-04-03",
+    "2025-04-10",
+    "2025-04-17",
+    "2025-04-24",
+    "2025-05-01"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-06",
+    "2025-04-13",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-05-11",
+    "2025-05-18"
+   ],
+   "starts": [
+    "14:00"
+   ],
+   "divisions": [
+    "CH"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-12",
+    "2025-04-26"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-02",
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "16:00"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "16:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Tue"
+   ],
+   "dates": [
+    "2025-03-11",
+    "2025-03-18",
+    "2025-03-25",
+    "2025-04-01",
+    "2025-04-08",
+    "2025-04-15",
+    "2025-04-22",
+    "2025-04-29"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Wed"
+   ],
+   "dates": [
+    "2025-03-12",
+    "2025-03-19",
+    "2025-03-26",
+    "2025-04-02",
+    "2025-04-09",
+    "2025-04-16",
+    "2025-04-23",
+    "2025-04-30"
+   ],
+   "starts": [
+    "17:30"
+   ],
+   "divisions": [
+    "MJ"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sat"
+   ],
+   "dates": [
+    "2025-03-01",
+    "2025-03-08",
+    "2025-03-15",
+    "2025-03-22",
+    "2025-03-29",
+    "2025-04-05",
+    "2025-04-12",
+    "2025-04-19",
+    "2025-04-26"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "TEP",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-16"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "RK"
+   ]
+  },
+  {
+   "fieldId": "WSD1",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "JR"
+   ]
+  },
+  {
+   "fieldId": "WSD3",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "11:30"
+   ],
+   "divisions": [
+    "AA"
+   ]
+  },
+  {
+   "fieldId": "WSD3",
+   "weekdays": [
+    "Sun"
+   ],
+   "dates": [
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-04-13",
+    "2025-04-27"
+   ],
+   "starts": [
+    "09:00"
+   ],
+   "divisions": [
+    "AAA"
+   ]
+  }
+ ],
+ "divisions": [
+  {
+   "id": "TB",
+   "name": "Tee Ball",
+   "gamesPerTeam": 10,
+   "gameMinutes": 90,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 10,
+    "gamesMax": 10
+   }
+  },
+  {
+   "id": "LF",
+   "name": "Lower Farm",
+   "gamesPerTeam": 10,
+   "gameMinutes": 120,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 10,
+    "gamesMax": 10
+   }
+  },
+  {
+   "id": "UF",
+   "name": "Upper Farm",
+   "gamesPerTeam": 10,
+   "gameMinutes": 120,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 10,
+    "gamesMax": 10
+   }
+  },
+  {
+   "id": "RK",
+   "name": "Rookie",
+   "gamesPerTeam": 12,
+   "gameMinutes": 150,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 12,
+    "gamesMax": 12
+   }
+  },
+  {
+   "id": "AA",
+   "name": "Minors AA",
+   "gamesPerTeam": 12,
+   "gameMinutes": 150,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 12,
+    "gamesMax": 12
+   }
+  },
+  {
+   "id": "AAA",
+   "name": "Minors AAA",
+   "gamesPerTeam": 12,
+   "gameMinutes": 150,
+   "rules": {
+    "noBackToBack": "weekend-ok",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 12,
+    "gamesMax": 12
+   }
+  },
+  {
+   "id": "MJ",
+   "name": "Majors",
+   "gamesPerTeam": 14,
+   "gameMinutes": 150,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 14,
+    "gamesMax": 14,
+    "homeAwayMaxDiff": 2
+   }
+  },
+  {
+   "id": "JR",
+   "name": "Juniors",
+   "gamesPerTeam": 15,
+   "gameMinutes": 180,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 15,
+    "gamesMax": 15
+   }
+  },
+  {
+   "id": "CH",
+   "name": "Challenger",
+   "gamesPerTeam": 10,
+   "gameMinutes": 120,
+   "rules": {
+    "noBackToBack": "on",
+    "windows": [
+     {
+      "games": 2,
+      "days": 5
+     },
+     {
+      "games": 2,
+      "days": 6
+     }
+    ],
+    "maxWeeknightsPerWeek": 1,
+    "playWeek1": true,
+    "maxPerWeek": 2,
+    "everyWeekend": true,
+    "gamesMin": 10,
+    "gamesMax": 10
+   }
+  }
+ ],
+ "teams": [
+  {
+   "code": "TB_01",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_02",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_03",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_04",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_05",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_06",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_07",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_08",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_09",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_10",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_11",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_12",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_13",
+   "divisionId": "TB"
+  },
+  {
+   "code": "TB_14",
+   "divisionId": "TB"
+  },
+  {
+   "code": "LF_01",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_02",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_03",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_04",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_05",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_06",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_07",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_08",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_09",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_10",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_11",
+   "divisionId": "LF"
+  },
+  {
+   "code": "LF_12",
+   "divisionId": "LF"
+  },
+  {
+   "code": "UF_01",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_02",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_03",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_04",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_05",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_06",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_07",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_08",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_09",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_10",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_11",
+   "divisionId": "UF"
+  },
+  {
+   "code": "UF_12",
+   "divisionId": "UF"
+  },
+  {
+   "code": "Rookie_AL_01",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_AL_02",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_AL_03",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_AL_04",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_AL_05",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_NL_06",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_NL_07",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_NL_08",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_NL_09",
+   "divisionId": "RK"
+  },
+  {
+   "code": "Rookie_NL_10",
+   "divisionId": "RK"
+  },
+  {
+   "code": "AA_AL_01",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_AL_02",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_AL_03",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_AL_04",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_AL_05",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_NL_06",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_NL_07",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_NL_08",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_NL_09",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AA_NL_10",
+   "divisionId": "AA"
+  },
+  {
+   "code": "AAA_AL_01",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_AL_02",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_AL_03",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_AL_04",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_AL_05",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_NL_06",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_NL_07",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_NL_08",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_NL_09",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "AAA_NL_10",
+   "divisionId": "AAA"
+  },
+  {
+   "code": "Majors_AL_01",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_AL_02",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_AL_03",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_AL_04",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_AL_05",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_NL_06",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_NL_07",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_NL_08",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_NL_09",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Majors_NL_10",
+   "divisionId": "MJ"
+  },
+  {
+   "code": "Juniors_AL_01",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_AL_02",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_AL_03",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_NL_04",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_NL_05",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Juniors_NL_06",
+   "divisionId": "JR"
+  },
+  {
+   "code": "Challenger_01",
+   "divisionId": "CH"
+  },
+  {
+   "code": "Challenger_02",
+   "divisionId": "CH"
+  },
+  {
+   "code": "Challenger_03",
+   "divisionId": "CH"
+  },
+  {
+   "code": "Challenger_04",
+   "divisionId": "CH"
+  }
+ ],
+ "links": [],
+ "pins": [],
+ "solvePlan": [
+  [
+   "TB"
+  ],
+  [
+   "LF"
+  ],
+  [
+   "UF"
+  ],
+  [
+   "RK"
+  ],
+  [
+   "AA"
+  ],
+  [
+   "AAA"
+  ],
+  [
+   "MJ"
+  ],
+  [
+   "JR"
+  ],
+  [
+   "CH"
+  ]
+ ],
+ "source": "jkrauska/fieldpick sportsConnect.csv (published Spring 2025 schedule); rules fitted to it"
+}
