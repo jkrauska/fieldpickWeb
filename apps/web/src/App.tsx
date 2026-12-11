@@ -60,7 +60,7 @@ export function App() {
           ) : (
             <button className="go" onClick={solve}>▶ Solve season</button>
           )}
-          <a className="logout" href="/logout">Lock</a>
+          <a className="logout" href="/logout">Log out</a>
         </div>
       </header>
 

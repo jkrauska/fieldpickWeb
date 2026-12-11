@@ -20,7 +20,7 @@ come with multi-tenancy (plan.md, phase 7). The tables already exist.
 
 ```bash
 wrangler secret put SITE_PASSWORD      # production
-echo 'SITE_PASSWORD=…' > apps/web/.dev.vars   # local (gitignored)
+echo 'SITE_PASSWORD=pw1,pw2' > apps/web/.dev.vars   # local (gitignored); comma-separated = several accepted passwords
 ```
 
 ## Solving in the browser
@@ -47,4 +47,4 @@ accept the overlap), and pins (request vs workaround). Bent items turn red after
 
 ## Logo
 
-`public/foam-finger.svg`: a green "#1" foam finger, since it's a *picker*. It's also the favicon.
+`public/foam-finger.svg`: a green foam pointing hand (it's a *picker*). The favicon set (`favicon.svg/.ico`, PNGs, `apple-touch-icon.png`, `site.webmanifest`) is a white hand on a green tile, built to read at 16–32 px. The 16 px ICO layer drops the finger lines.

@@ -9,13 +9,14 @@ a { color: #1f5f3a; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .top { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 1.25rem; background: #fff; border-bottom: 1px solid #dde2da; }
-.logo { width: 46px; height: 46px; transform: rotate(-8deg); }
+.logo { width: 38px; height: 49px; transform: rotate(-6deg); }
 .brand h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; color: #1f5f3a; line-height: 1; }
 .brand span { color: #667; font-size: 0.85rem; }
 .actions { margin-left: auto; display: flex; gap: 0.6rem; align-items: center; }
 .go { background: #1f5f3a; color: #fff; border: 0; padding: 0.55rem 1.2rem; font-weight: 600; font-size: 1rem; }
 .stop { background: #a12; color: #fff; border: 0; padding: 0.55rem 1.2rem; }
-.logout { color: #889; font-size: 0.85rem; }
+.logout { color: #445; border: 1px solid #cfd6cc; border-radius: 6px; padding: 0.45rem 0.9rem; text-decoration: none; background: #fff; }
+.logout:hover { background: #f3f5f0; }
 
 .progress { display: flex; gap: 0.4rem; padding: 0.5rem 1.25rem; background: #fbfbf8; border-bottom: 1px solid #e6e9e2; overflow-x: auto; }
 .grp { border: 1px solid #dde2da; border-radius: 6px; padding: 0.25rem 0.55rem; background: #fff; display: grid; font-size: 0.8rem; white-space: nowrap; }

@@ -5,28 +5,38 @@ export interface Env {
   DB: D1Database;
   FILES: R2Bucket;
   ASSETS: Fetcher;
-  /** Shared site password (interim gate until per-user sign-in). Set with `wrangler secret put SITE_PASSWORD`. */
+  /**
+   * Shared site password(s), comma-separated (e.g. "SFLL,sfll"); interim gate until per-user
+   * sign-in. Set with `wrangler secret put SITE_PASSWORD`.
+   */
   SITE_PASSWORD?: string;
 }
 
 const GATE_COOKIE = "fp_gate";
+const PUBLIC_PATHS = new Set([
+  "/api/health", "/foam-finger.svg", "/favicon.svg", "/favicon.ico", "/favicon-32.png",
+  "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/site.webmanifest",
+]);
 
 async function sha256(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The cookie holds a hash of the password, so changing the secret logs everyone out. */
-const gateToken = (pw: string) => sha256(`fieldpick-gate:${pw}`);
+/** The cookie holds a hash of the whole secret, so changing it logs everyone out. */
+const gateToken = (secret: string) => sha256(`fieldpick-gate:${secret}`);
+const passwords = (secret: string) => secret.split(",").map((p) => p.trim()).filter(Boolean);
 
-const LOGIN_PAGE = (error = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const LOGIN_PAGE = (error = "", loggedOut = false) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>fieldpick</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>body{font-family:system-ui,sans-serif;background:#f6f7f4;display:grid;place-items:center;min-height:100vh;margin:0;color:#1c2430}
 form{background:#fff;border:1px solid #dde2da;border-radius:12px;padding:2rem;display:grid;gap:.75rem;min-width:280px;text-align:center}
 h1{margin:0;color:#1f5f3a}input{padding:.6rem;border:1px solid #ccd;border-radius:6px;font-size:1rem}
-button{padding:.6rem;border:0;border-radius:6px;background:#1f5f3a;color:#fff;font-size:1rem;cursor:pointer}.err{color:#a12;margin:0}</style></head>
-<body><form method="post" action="/login"><img src="/foam-finger.svg" alt="" width="72" height="72" style="margin:auto">
-<h1>fieldpick</h1>${error ? `<p class="err">${error}</p>` : ""}
+button{padding:.6rem;border:0;border-radius:6px;background:#1f5f3a;color:#fff;font-size:1rem;cursor:pointer}.err{color:#a12;margin:0}.ok{color:#1f5f3a;margin:0}</style></head>
+<body><form method="post" action="/login"><img src="/foam-finger.svg" alt="" width="62" height="80" style="margin:auto">
+<h1>fieldpick</h1>${loggedOut ? `<p class="ok">You're logged out.</p>` : ""}${error ? `<p class="err">${error}</p>` : ""}
 <input type="password" name="password" placeholder="Password" autofocus required>
 <button type="submit">Enter</button></form></body></html>`;
 
@@ -46,18 +56,18 @@ const app = new Hono<{ Bindings: Env; Variables: Vars }>();
 site.post("/login", async (c) => {
   const pw = c.env.SITE_PASSWORD;
   const form = await c.req.parseBody();
-  if (!pw || form.password !== pw) return c.html(LOGIN_PAGE("Wrong password"), 401);
+  if (!pw || typeof form.password !== "string" || !passwords(pw).includes(form.password)) return c.html(LOGIN_PAGE("Wrong password"), 401);
   setCookie(c, GATE_COOKIE, await gateToken(pw), { httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
   return c.redirect("/");
 });
 
 site.get("/logout", (c) => {
   setCookie(c, GATE_COOKIE, "", { path: "/", maxAge: 0 });
-  return c.redirect("/");
+  return c.html(LOGIN_PAGE("", true), 401);
 });
 
 site.use("*", async (c, next) => {
-  if (c.req.path === "/foam-finger.svg" || c.req.path === "/api/health") return next();
+  if (PUBLIC_PATHS.has(c.req.path)) return next();
   const pw = c.env.SITE_PASSWORD;
   if (!pw) return c.text("SITE_PASSWORD is not configured", 503);
   if (getCookie(c, GATE_COOKIE) !== (await gateToken(pw))) {
