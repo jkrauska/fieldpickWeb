@@ -135,11 +135,15 @@ export function App() {
       {groups.length > 0 && (
         <div className="progress">
           {groups.map((g, i) => (
-            <div key={i} className={`grp ${g.state} ${g.best?.mode === "elastic" ? "elastic" : ""}`} title={g.deps.length ? `waits for group ${g.deps.map((d) => d + 1).join(", ")}` : "no dependencies"}>
+            <div key={i} className={`grp ${g.state} ${g.best?.mode === "elastic" ? "elastic" : ""} ${g.best?.cached ? "cached" : ""}`} title={`${g.best?.cached ? "Pulled from the result cache (R2): these exact inputs were already solved to proven optimal.\n" : ""}${g.deps.length ? `waits for group ${g.deps.map((d) => d + 1).join(", ")}` : "no dependencies"}`}>
               <b>{g.divisions.join("+")}</b>
               <span>
-                {g.state === "running" ? `solving… ${g.attempts.length}/${g.width ?? 1}${(g.width ?? 1) > 1 ? " seeds" : ""}` : g.best?.cached ? "cached" : g.state}
-                {g.best && ` · ${(g.best.ms / 1000).toFixed(1)}s · ${g.best.status}${g.best.mode === "elastic" ? ` · ${g.best.bent.length} bent` : ""}${g.best.objective !== undefined ? ` · obj ${Math.round(g.best.objective)}` : ""}`}
+                {g.state === "running"
+                  ? `solving… ${g.attempts.length}/${g.width ?? 1}${(g.width ?? 1) > 1 ? " seeds" : ""}`
+                  : g.best?.cached
+                    ? `⚡ cached · saved ${(g.best.ms / 1000).toFixed(1)}s`
+                    : g.state}
+                {g.best && `${g.best.cached ? "" : ` · ${(g.best.ms / 1000).toFixed(1)}s`} · ${g.best.status}${g.best.mode === "elastic" ? ` · ${g.best.bent.length} bent` : ""}${g.best.objective !== undefined ? ` · obj ${Math.round(g.best.objective)}` : ""}`}
               </span>
             </div>
           ))}
