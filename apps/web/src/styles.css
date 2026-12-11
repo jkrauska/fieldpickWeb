@@ -194,7 +194,8 @@ main { padding: 0.5rem 0.9rem; }
 /* ---- field balance: all divisions, one grid ---- */
 .heatwrap { max-height: calc(100vh - 200px); display: inline-block; max-width: 100%; }
 .heat th, .heat td { padding: 0.08rem 0.3rem; font-size: 0.76rem; }
-.heat thead th { position: sticky; top: 0; z-index: 2; background: #f6f7f3; }
+.heat thead { position: sticky; top: 0; z-index: 3; }
+.heat thead th { background: #f6f7f3; }
 .heat td:first-child, .heat th.corner { position: sticky; left: 0; background: #fff; z-index: 1; white-space: nowrap; }
 .heat th.corner { z-index: 3; background: #f6f7f3; vertical-align: bottom; }
 .heat .cell { min-width: 24px; }
@@ -203,3 +204,6 @@ main { padding: 0.5rem 0.9rem; }
 .heat tr.divrow td:first-child { background: #eef0ec; }
 .heat tr.divrow small { color: #778; }
 .vert { font-size: 0.72rem; }
+.heat th.band { white-space: normal; padding: 0.1rem 0.15rem; line-height: 1.5; vertical-align: bottom; }
+.heat th.band .chip { font-size: 0.65rem; padding: 0 0.25rem; margin: 0 0.05rem; }
+.heat .gstart { border-left: 2px solid #b9c2b4; }
