@@ -121,3 +121,45 @@ footer { color: #889; font-size: 0.78rem; margin-top: 1.5rem; }
 .panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .panel fieldset:disabled { opacity: 0.75; }
 .grp.cached { border-color: #2b6cb0; background: #ebf4ff; }
+/* ---- Season map ---- */
+.seasonmap { padding: 0.5rem 1rem 2rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.seasonmap h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.seasonmap h3 .hint { font-weight: 400; margin-left: 0.4rem; }
+.hint.inline { display: inline-flex; gap: 0.25rem; align-items: center; cursor: pointer; }
+.cap { display: flex; flex-direction: column; gap: 0.25rem; max-width: 900px; }
+.caprow { display: grid; grid-template-columns: 64px 1fr 190px; gap: 0.6rem; align-items: center; background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.15rem 0.3rem; cursor: pointer; text-align: left; font: inherit; }
+.caprow:hover { background: #f4f6f2; }
+.caprow.on { border-color: #2f7d4f; background: #eef6f0; }
+.caprow .bar { position: relative; display: flex; height: 14px; background: #f0f2ee; border-radius: 3px; }
+.caprow .bar > span { height: 100%; }
+.caprow .bar i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #111; }
+.capnum { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: #556; }
+.capnum.tight { color: #b7791f; font-weight: 600; }
+.capnum.bad { color: #c53030; font-weight: 700; }
+.avail { display: grid; gap: 2px; font-size: 0.75rem; overflow-x: auto; }
+.avail .ah { text-align: center; color: #667; font-weight: 600; }
+.avail .af { white-space: nowrap; padding-right: 0.5rem; color: #334; }
+.avail .ac { display: flex; gap: 1px; background: #fafbf9; border-radius: 3px; padding: 2px; min-height: 16px; }
+.ah.off, .ac.off { background: repeating-linear-gradient(-45deg,#f3dede 0 4px,#fff 4px 8px); color: #a55; }
+.ablk { flex: 1; min-width: 5px; height: 14px; border-radius: 2px; }
+.ablk.dim { opacity: 0.12; }
+.graphwrap { overflow-x: auto; }
+.linkgraph .sgroup { fill: #f6f8f4; stroke: #d6ddd2; }
+.linkgraph .glabel { font-size: 10px; fill: #889; text-transform: uppercase; }
+.linkgraph .dlabel { font-size: 12px; font-weight: 700; }
+.linkgraph .tlabel { font-size: 10px; font-weight: 600; pointer-events: none; }
+.linkgraph .edge { fill: none; stroke: #445; stroke-width: 1.6; }
+.linkgraph .edge.relaxed { stroke: #aab; stroke-dasharray: 4 3; }
+.linkgraph .edge.bent { stroke: #d22; stroke-width: 3; }
+.linkgraph .hit { fill: none; stroke: transparent; stroke-width: 10; }
+.linkgraph g:has(.click) { cursor: pointer; }
+.linkgraph g:hover > .edge { stroke-width: 3; }
+.pincal { display: flex; gap: 0.5rem; overflow-x: auto; align-items: flex-start; }
+.pcol { display: flex; flex-direction: column; gap: 0.3rem; min-width: 150px; }
+.pcol .ah { font-size: 0.75rem; text-align: center; color: #667; font-weight: 600; border-bottom: 1px solid #e3e6e0; padding-bottom: 0.2rem; }
+.pincard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; text-align: left; font: inherit; font-size: 0.75rem; padding: 0.35rem 0.45rem; border: 1px solid #cfd6cc; border-left: 4px solid #2f7d4f; border-radius: 6px; background: #fff; cursor: pointer; }
+.pincard.workaround { border-left-color: #b7791f; }
+.pincard.off { opacity: 0.45; border-style: dashed; }
+.pincard.bent { border-color: #d22; background: #fff3f3; }
+.pincard:disabled { cursor: default; }
+.pwhat { color: #445; }

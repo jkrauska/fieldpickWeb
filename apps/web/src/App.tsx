@@ -9,8 +9,9 @@ import { Heatmap } from "./Heatmap.tsx";
 import { deleteRun, getRole, listRuns, loadRun, r2Cache, saveRun, type Role, type RunSummary } from "./api.ts";
 import { allBent, runPlan, type GroupState, type RunOptions } from "./orchestrate.ts";
 import { ScheduleTable } from "./ScheduleTable.tsx";
+import { SeasonMap } from "./SeasonMap.tsx";
 
-const TABS = ["Field grid", "Table", "Field balance", "Issues", "Fields"] as const;
+const TABS = ["Field grid", "Table", "Season map", "Field balance", "Issues", "Fields"] as const;
 type Tab = (typeof TABS)[number];
 
 export function App() {
@@ -172,6 +173,7 @@ export function App() {
           </nav>
           {tab === "Field grid" && <FieldGrid season={season} slots={slots} games={games} colors={colors} flagged={flagged} focusTeam={focusTeam} setFocusTeam={setFocusTeam} />}
           {tab === "Table" && <ScheduleTable season={season} slots={slots} games={games} colors={colors} flagged={flagged} />}
+          {tab === "Season map" && <SeasonMap season={season} setSeason={setSeason} slots={slots} colors={colors} bent={bent} readOnly={readOnly || busy} />}
           {tab === "Field balance" && <Heatmap season={season} slots={slots} report={report} />}
           {tab === "Issues" && (
             <div className="issues">

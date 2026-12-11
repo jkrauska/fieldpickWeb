@@ -33,6 +33,15 @@ printf 'SITE_PASSWORD=pw1,pw2\nVIEWER_PASSWORD=pw3\n' > apps/web/.dev.vars   # l
 Both secrets take comma-separated lists. `GET /api/session` returns the role. Every write
 endpoint checks it server-side (403 for viewers).
 
+### Season map tab
+
+Every constraint, drawn where it applies (`src/SeasonMap.tsx`):
+
+- **Capacity:** for each division, games needed (teams × games ÷ 2) against usable slots, split into slots only that division may use (solid) and shared ones (light). *Exact fit* means every handed-out slot must be used. *Short!* means even a perfect schedule can't fit, counting that a team plays at most once a date. Clicking a division highlights its slots in the grid.
+- **Field availability:** fields × dates. Each block is one start time, coloured by the divisions allowed (hatched = any). Blackout dates are striped.
+- **Shared coaches:** division columns in solve order, boxed by solve group. Solid = enforced, dashed = relaxed, red = bent in the last solve, arrow = makes the later group wait. Editors click a line to relax or enforce it.
+- **Pins:** cards by date (request = green edge, workaround = amber edge, hidden unless asked for). Off = faded, bent = red. Editors click to switch them on or off.
+
 ## Saving results (R2 + D1)
 
 - **Group cache:** when a group is solved to *proven optimal*, its result goes to
