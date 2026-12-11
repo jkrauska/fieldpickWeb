@@ -8,6 +8,7 @@ Context for coding agents (and humans). Read `plan.md` for the roadmap and `docs
 - `packages/solver`: LP writer, the group model, the HiGHS wrapper, and the parallel runner.
   `node/` has the worker_threads runner used by tests and benchmarks.
 - `apps/web`: React SPA, the solver Web Worker, and the Cloudflare Worker (`worker/`: password gate, API, D1, R2).
+- `docs/findings.md` / `docs/questions.md`: what re-solving the upstream seasons taught us, and open questions for James.
 - `fixtures/`: season fixtures. **Team codes only. No names, emails or phones (public repo).**
 - `tools/import-py/`: one-off converters from the Python fieldpick repos (read-only `ast.literal_eval`).
 
