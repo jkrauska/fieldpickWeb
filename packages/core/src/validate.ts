@@ -1,5 +1,6 @@
 import type { Game, Violation } from "./schedule.ts";
 import type { Season } from "./season.ts";
+import { countRules, divisionBounds } from "./rules.ts";
 import { generateSlots, overlaps, pinMatches, type Slot } from "./slots.ts";
 
 export interface ScheduleReport {
@@ -15,11 +16,6 @@ export interface ScheduleReport {
 /** Fair-share bounds for a team's appearances at a field: games × (slots at field / slots). */
 export function fairShare(gamesPerTeam: number, slotsAtField: number, totalSlots: number): [number, number] {
   const x = (gamesPerTeam * slotsAtField) / totalSlots;
-  return [Math.floor(x), Math.ceil(x)];
-}
-
-export function opponentBounds(gamesPerTeam: number, teamCount: number): [number, number] {
-  const x = gamesPerTeam / (teamCount - 1);
   return [Math.floor(x), Math.ceil(x)];
 }
 
@@ -72,24 +68,28 @@ export function validateSchedule(season: Season, games: Game[], slots: Slot[] = 
 
   for (const d of season.divisions) {
     const teams = season.teams.filter((t) => t.divisionId === d.id).map((t) => t.code);
-    const [lo, hi] = opponentBounds(d.gamesPerTeam, teams.length);
+    const b = divisionBounds(d, teams.length);
+    const [lo, hi] = [b.oppLo, b.oppHi];
+    const rules = countRules(season, d.id, slots);
     for (const t of teams) {
       const list = byTeam.get(t)!;
-      if (list.length !== d.gamesPerTeam)
-        violations.push({ rule: "gamesPerTeam", message: `${t} has ${list.length} games, expected ${d.gamesPerTeam}`, teams: [t] });
-      const dates = new Map<string, number>();
-      for (const { slot } of list) dates.set(slot.date, (dates.get(slot.date) ?? 0) + 1);
-      for (const [date, n] of dates)
-        if (n > 1) violations.push({ rule: "oneGamePerDay", message: `${t} plays ${n} games on ${date}`, teams: [t] });
+      if (list.length < b.gamesLo || list.length > b.gamesHi)
+        violations.push({ rule: "gamesPerTeam", message: `${t} has ${list.length} games, expected ${b.gamesLo === b.gamesHi ? b.gamesLo : `${b.gamesLo}–${b.gamesHi}`}`, teams: [t] });
+      const mine = new Set(list.map(({ slot }) => slot.id));
+      for (const r of rules) {
+        const n = r.slotIds.reduce((a, id) => a + (mine.has(id) ? 1 : 0), 0);
+        if ((r.max !== undefined && n > r.max) || (r.min !== undefined && n < r.min))
+          violations.push({ rule: r.rule, message: `${t}: ${r.label} (has ${n})`, teams: [t], slotIds: r.slotIds.filter((id) => mine.has(id)) });
+      }
       const ha = homeAway[t]!;
-      if (Math.abs(ha.home - ha.away) > 1)
+      if (Math.abs(ha.home - ha.away) > b.homeAwayMaxDiff)
         violations.push({ rule: "homeAwayBalance", message: `${t} is ${ha.home} home / ${ha.away} away`, teams: [t] });
     }
     for (let i = 0; i < teams.length; i++)
       for (let j = i + 1; j < teams.length; j++) {
         const n = meetings.get([teams[i]!, teams[j]!].sort().join("|")) ?? 0;
         if (n < lo || n > hi)
-          violations.push({ rule: "opponentBalance", message: `${teams[i]} vs ${teams[j]}: ${n} games (want ${lo}–${hi})`, teams: [teams[i]!, teams[j]!] });
+          violations.push({ rule: "opponentBalance", message: `${teams[i]} vs ${teams[j]}: ${n} games (want ${lo}–${hi === Infinity ? "any" : hi})`, teams: [teams[i]!, teams[j]!] });
       }
   }
 

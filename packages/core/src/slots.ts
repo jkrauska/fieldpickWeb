@@ -70,13 +70,26 @@ export function overlaps(aStart: string, aMinutes: number, bStart: string, bMinu
 }
 
 export function pinMatches(
-  pin: { date?: string; start?: string; startMax?: string; fieldMatch?: string },
+  pin: { date?: string; dateTo?: string; weekdays?: Weekday[]; start?: string; startMax?: string; fieldMatch?: string },
   slot: Slot,
   fieldLocation: (fieldId: string) => string,
 ): boolean {
-  if (pin.date && slot.date !== pin.date) return false;
+  if (pin.date && (pin.dateTo ? slot.date < pin.date || slot.date > pin.dateTo : slot.date !== pin.date)) return false;
+  if (pin.weekdays && !pin.weekdays.includes(slot.weekday)) return false;
   if (pin.start && slot.start !== pin.start) return false;
   if (pin.startMax && toMinutes(slot.start) > toMinutes(pin.startMax)) return false;
   if (pin.fieldMatch && slot.fieldId !== pin.fieldMatch && !fieldLocation(slot.fieldId).includes(pin.fieldMatch)) return false;
   return true;
 }
+
+/** 0-based week index of a date, 7-day weeks from `weekStart`. */
+export function weekIndex(date: string, weekStart: string): number {
+  return Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${weekStart}T00:00:00Z`)) / 864e5 / 7);
+}
+
+/** Whole days between two ISO dates (b − a). */
+export function dayDiff(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);
+}
+
+export const isWeekend = (s: Slot) => s.weekday === "Sat" || s.weekday === "Sun";

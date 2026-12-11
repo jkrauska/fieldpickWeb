@@ -2,7 +2,7 @@ import { generateSlots, type Game, type Season } from "@fieldpick/core";
 import type { ModelOptions } from "./seasonModel.ts";
 
 /** Bump when the model or decoding changes, so old cached results stop matching. */
-export const MODEL_VERSION = "2026-12-11.2";
+export const MODEL_VERSION = "2026-12-11.3"; // division rules, pin ranges
 
 /** JSON with sorted object keys, so equal inputs always hash the same. */
 export function stableStringify(v: unknown): string {

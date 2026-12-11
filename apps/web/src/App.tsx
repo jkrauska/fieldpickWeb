@@ -29,6 +29,8 @@ export function App() {
   const [tab, setTab] = useState<Tab>("Field grid");
   const [focusTeam, setFocusTeam] = useState<string | null>(null);
   const [shown, setShown] = useState<Set<string> | null>(null);
+  // Phones: the grid views are far too dense below ~760px; say so once per session.
+  const [phoneOk, setPhoneOk] = useState(() => sessionStorage.getItem("fp_phone_ok") === "1" || !matchMedia("(max-width: 760px)").matches);
   const cancelRef = useRef<() => void>(undefined);
   const [role, setRole] = useState<Role | null>(null);
   const [runs, setRuns] = useState<RunSummary[]>([]);
@@ -116,7 +118,18 @@ export function App() {
 
   return (
     <DivContext.Provider value={divInfo}>
-    <div className="app">
+    {!phoneOk && (
+      <div className="phonegate" role="dialog" aria-modal="true" aria-labelledby="phonegate-title">
+        <div>
+          <img src="/logo-128.png" alt="" width={44} />
+          <h2 id="phonegate-title">Too dense for a phone</h2>
+          <p>This page is really too dense to view on a phone — please log in from a bigger screen.</p>
+          <a className="go" href="/logout">Log out</a>
+          <button className="mini" onClick={() => { sessionStorage.setItem("fp_phone_ok", "1"); setPhoneOk(true); }}>Continue anyway</button>
+        </div>
+      </div>
+    )}
+    <div className="app" hidden={!phoneOk}>
       <header className="top">
         <img src="/logo-128.png" alt="fieldpick" className="logo" />
         <div className="brand">

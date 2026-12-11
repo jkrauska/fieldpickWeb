@@ -1,6 +1,7 @@
 import {
+  countRules,
+  divisionBounds,
   fairShare,
-  opponentBounds,
   overlaps,
   pinMatches,
   toMinutes,
@@ -37,6 +38,9 @@ export interface Bent {
   label: string;
   amount: number;
 }
+
+/** Objective reward per extra game when a division has a game range (games are worth more than balance). */
+const GAME_REWARD = 100;
 
 export const DEFAULT_OPTIONS: ModelOptions = {
   homeAwayBalance: true,
@@ -164,15 +168,27 @@ export function buildGroupModel(
     const div = divById.get(divId)!;
     const teams = teamsOf.get(divId)!;
     const slots = slotsOf.get(divId)!;
-    const dates = [...new Set(slots.map((s) => s.date))];
+    const bounds = divisionBounds(div, teams.length, opts.opponentBalance);
+    const rules = countRules(season, divId, allSlots).map((r) => ({ ...r, set: new Set(r.slotIds) }));
     const fieldCounts = new Map<string, number>();
     for (const s of slots) fieldCounts.set(s.fieldId, (fieldCounts.get(s.fieldId) ?? 0) + 1);
     const earlyCount = slots.filter((s) => toMinutes(s.start) < toMinutes(opts.earlyBefore)).length;
 
     for (const t of teams) {
       const ti = teamIx++;
-      m.add(`games_${ti}`, one(playsIn(t, () => true)), "=", div.gamesPerTeam);
-      dates.forEach((d, i) => m.add(`day_${ti}_${i}`, one(playsIn(t, (s) => s.date === d)), "<=", 1));
+      const all = one(playsIn(t, () => true));
+      if (bounds.gamesLo === bounds.gamesHi) m.add(`games_${ti}`, all, "=", bounds.gamesLo);
+      else {
+        m.add(`gamesl_${ti}`, all, ">=", bounds.gamesLo);
+        m.add(`gamesh_${ti}`, all, "<=", bounds.gamesHi);
+        // a game range prefers more games (upstream maximises games played)
+        for (const [, v] of all) m.objective.push([-GAME_REWARD / 2, v]);
+      }
+      rules.forEach((r, k) => {
+        const names = playsIn(t, (s) => r.set.has(s.id));
+        if (r.max !== undefined && names.length > r.max) m.add(`cr_${ti}_${k}`, one(names), "<=", r.max);
+        if (r.min !== undefined && r.min > 0) m.add(`crl_${ti}_${k}`, one(names), ">=", r.min);
+      });
 
       if (opts.homeAwayBalance) {
         // home - away = Σ_p (2·home_t(p) − meetings(p)), home_t(p) = k[p] if t is first else meetings − k[p]
@@ -184,8 +200,8 @@ export function buildGroupModel(
             homeAway.push([-2, p.homeVar], ...p.vars.map((v): Term => [1, v]));
           }
         }
-        m.add(`ha_hi_${ti}`, homeAway, "<=", 1);
-        m.add(`ha_lo_${ti}`, homeAway, ">=", -1);
+        m.add(`ha_hi_${ti}`, homeAway, "<=", bounds.homeAwayMaxDiff);
+        m.add(`ha_lo_${ti}`, homeAway, ">=", -bounds.homeAwayMaxDiff);
       }
 
       if (opts.fieldBalanceWeight > 0) {
@@ -212,8 +228,8 @@ export function buildGroupModel(
       }
     }
 
-    if (opts.opponentBalance) {
-      const [lo, hi] = opponentBounds(div.gamesPerTeam, teams.length);
+    {
+      const [lo, hi] = [bounds.oppLo, bounds.oppHi];
       teams.forEach((a, i) =>
         teams.forEach((b, j) => {
           if (j <= i) return;
@@ -221,7 +237,7 @@ export function buildGroupModel(
           const tag = `${divisionIds.indexOf(divId)}_${i}_${j}`;
           if (lo === hi) m.add(`opp_${tag}`, terms, "=", lo);
           else {
-            m.add(`opph_${tag}`, terms, "<=", hi);
+            if (hi < terms.length) m.add(`opph_${tag}`, terms, "<=", hi);
             if (lo > 0) m.add(`oppl_${tag}`, terms, ">=", lo);
           }
         }),

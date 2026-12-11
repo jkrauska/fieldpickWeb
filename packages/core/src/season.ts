@@ -38,11 +38,56 @@ export const AvailabilityTemplate = z
   .refine((t) => (t.from && t.to) || t.dates, { message: "availability needs from/to or dates" });
 export type AvailabilityTemplate = z.infer<typeof AvailabilityTemplate>;
 
+/** A per-team count limit on a subset of a division's slots (a field, a weekday, a region…). */
+export const SlotLimit = z.object({
+  /** Field id, or substring of a field's location, or region (e.g. "TI"). Omit = any field. */
+  fieldMatch: z.string().optional(),
+  weekdays: z.array(weekday).optional(),
+  startMax: hhmm.optional(),
+  min: z.number().int().nonnegative().optional(),
+  max: z.number().int().nonnegative().optional(),
+  why: z.string().optional(),
+});
+export type SlotLimit = z.infer<typeof SlotLimit>;
+
+/**
+ * Optional per-division scheduling rules (Spring-style). Anything left out falls back to the
+ * season-wide defaults: exactly gamesPerTeam games, ≤1 game per date, balanced opponents,
+ * home/away within 1.
+ */
+export const DivisionRules = z.object({
+  /** Games per team range; default exactly gamesPerTeam. When min < max, more games are preferred. */
+  gamesMin: z.number().int().nonnegative().optional(),
+  gamesMax: z.number().int().positive().optional(),
+  /** Meetings per pair; default the balanced floor/ceil of games ÷ opponents. */
+  opponentMin: z.number().int().nonnegative().optional(),
+  opponentMax: z.number().int().positive().optional(),
+  homeAwayMaxDiff: z.number().int().nonnegative().optional(),
+  /** Weeks run 7 days from season.weekStart. */
+  maxPerWeek: z.number().int().positive().optional(),
+  /** Mon–Fri games per week. */
+  maxWeeknightsPerWeek: z.number().int().nonnegative().optional(),
+  /** No games on consecutive days; "weekend-ok" allows Sat+Sun. */
+  noBackToBack: z.enum(["off", "on", "weekend-ok"]).optional(),
+  /** At most `games` in any `days` consecutive days, e.g. {games: 2, days: 5}. */
+  windows: z.array(z.object({ games: z.number().int().positive(), days: z.number().int().positive() })).optional(),
+  /** Every team plays in the first week that has slots for the division. */
+  playWeek1: z.boolean().optional(),
+  /** ≥1 Sat/Sun game in every week after week 1 that has weekend slots for the division. */
+  everyWeekend: z.boolean().optional(),
+  /** ≥ this many Sat/Sun games per team over the season. */
+  minWeekendGames: z.number().int().nonnegative().optional(),
+  /** Per-team min/max games in a subset of slots (fields, weekdays, early starts, regions). */
+  limits: z.array(SlotLimit).optional(),
+});
+export type DivisionRules = z.infer<typeof DivisionRules>;
+
 export const Division = z.object({
   id: z.string(), // "Majors"
   name: z.string(),
   gamesPerTeam: z.number().int().positive(),
   gameMinutes: z.number().int().positive(),
+  rules: DivisionRules.optional(),
 });
 export type Division = z.infer<typeof Division>;
 
@@ -70,6 +115,9 @@ export type TeamLink = z.infer<typeof TeamLink>;
 export const Pin = z.object({
   team: z.string(),
   date: isoDate.optional(),
+  /** With `date`: an inclusive date range (team blackouts). */
+  dateTo: isoDate.optional(),
+  weekdays: z.array(weekday).optional(),
   start: hhmm.optional(),
   startMax: hhmm.optional(),
   /** Matches a field id exactly or a substring of its location ("Tepper"). */
@@ -88,6 +136,8 @@ export const Season = z.object({
   leagueId: z.string(),
   name: z.string(),
   blackouts: z.array(isoDate).default([]),
+  /** First day of week 1 (weekly rules count 7-day weeks from here). Default: first slot date. */
+  weekStart: isoDate.optional(),
   fields: z.array(Field),
   availability: z.array(AvailabilityTemplate),
   divisions: z.array(Division),

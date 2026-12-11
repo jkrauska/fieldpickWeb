@@ -48,7 +48,35 @@ model, HiGHS finds schedules without them, so the fixture imports them switched 
 - Polishing time-limited incumbents is required. Raw incumbents had objectives around 2M where the true value was 366.
 - Auto race width uses cores left idle by the dependency waves: violations 41 → 6 in one comparison.
 
-## Spring 2026 (import in progress)
+## Spring 2026 (`fixtures/spring-2026.json`)
+
+### Result: it solves completely
+First full run (40 s/group, auto race width, all rules hard, no elastic needed):
+**496 games, 0 violations, 0 bent, 145 s wall.** AAA, TB, UF, RK, AA, MJ and Challenger were proven
+optimal. Juniors and Lower Farm stopped at the time limit with a feasible schedule.
+
+| Group | Status | Time | Binaries |
+|---|---|---|---|
+| AAA | optimal | 37 s | 2,790 |
+| JR | time limit | 40 s | 1,092 |
+| TB | optimal | 20 s | 3,564 |
+| LF | time limit | 41 s | 6,370 |
+| UF | optimal | 22 s | 3,960 |
+| RK | optimal | 26 s | 3,960 |
+| AA | optimal | 27 s | 2,565 |
+| MJ | optimal | 37 s | 3,375 |
+| CH | optimal | 0.3 s | 108 |
+
+**AAA and Juniors must be solved separately.** Upstream solves them jointly. Our joint model found
+no schedule in 20 s, while split they solve in 37 s and 40 s. They share no slots and no coach links, so
+nothing is lost by splitting. The fixture's default plan does that.
+
+Reproduce: `SEASON=spring-2026 pnpm bench:fall 40`.
+
+Not imported yet (it needs aux variables or is under question): the AAA "Sat+Sun back-to-back at
+most once a season" cap (we allow every weekend), AAA's 3-in-6 window with its back-to-back
+exemption, the Rookie AL/NL cross-league rule, AAA Tepper 4–10 and Tepper home/away balance, and
+field-balance fudge bands (we use the soft fair-share penalty instead).
 
 ### What's available
 - jamesmharvey/fieldpick has the Spring 2026 **inputs** (`fieldpick/archive/spring_2026/inputs.py`,

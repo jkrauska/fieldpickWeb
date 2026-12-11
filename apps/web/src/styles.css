@@ -207,3 +207,9 @@ main { padding: 0.5rem 0.9rem; }
 .heat th.band { white-space: normal; padding: 0.1rem 0.15rem; line-height: 1.5; vertical-align: bottom; }
 .heat th.band .chip { font-size: 0.65rem; padding: 0 0.25rem; margin: 0 0.05rem; }
 .heat .gstart { border-left: 2px solid #b9c2b4; }
+.phonegate { position: fixed; inset: 0; z-index: 100; background: rgba(20, 40, 28, 0.55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.phonegate > div { background: #fff; border-radius: 12px; padding: 1.4rem 1.2rem; max-width: 340px; text-align: center; display: flex; flex-direction: column; gap: 0.7rem; align-items: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+.phonegate h2 { margin: 0; font-size: 1.15rem; color: #1f5f3a; }
+.phonegate p { margin: 0; color: #445; line-height: 1.4; }
+.phonegate a.go { display: block; width: 100%; padding: 0.6rem; border-radius: 8px; background: #1f5f3a; color: #fff; text-decoration: none; font-weight: 600; }
+.app[hidden] { display: none; }
