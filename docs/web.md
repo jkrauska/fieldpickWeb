@@ -77,4 +77,4 @@ accept the overlap), and pins (request vs workaround). Bent items turn red after
 
 ## Logo
 
-`public/foam-finger.svg`: a green foam pointing hand (it's a *picker*). The favicon set (`favicon.svg/.ico`, PNGs, `apple-touch-icon.png`, `site.webmanifest`) is a white hand on a green tile, built to read at 16–32 px. The 16 px ICO layer drops the finger lines.
+`design/logo-source.jpeg` is the original artwork (2048², a green foam pointing hand: it's a *picker*). `public/logo.png` (512 px tall) and `logo-128.png` are transparent cutouts of it, made by flood-filling the white outside from the corners and trimming. The favicons (`favicon.ico` 16/32/48, `favicon-32.png`, `icon-192/512.png`, `apple-touch-icon.png` on white) are square-padded from the same cutout. Regenerate them with ImageMagick if the artwork changes.

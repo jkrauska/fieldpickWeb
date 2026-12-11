@@ -19,7 +19,7 @@ export type GateRole = "editor" | "viewer";
 
 const GATE_COOKIE = "fp_gate";
 const PUBLIC_PATHS = new Set([
-  "/api/health", "/foam-finger.svg", "/favicon.svg", "/favicon.ico", "/favicon-32.png",
+  "/api/health", "/logo.png", "/logo-128.png", "/favicon.ico", "/favicon-32.png",
   "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/site.webmanifest",
 ]);
 
@@ -44,13 +44,13 @@ async function roleFromCookie(env: Env, cookie: string | undefined): Promise<Gat
 
 const LOGIN_PAGE = (error = "", loggedOut = false) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>fieldpick</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>body{font-family:system-ui,sans-serif;background:#f6f7f4;display:grid;place-items:center;min-height:100vh;margin:0;color:#1c2430}
 form{background:#fff;border:1px solid #dde2da;border-radius:12px;padding:2rem;display:grid;gap:.75rem;min-width:280px;text-align:center}
 h1{margin:0;color:#1f5f3a}input{padding:.6rem;border:1px solid #ccd;border-radius:6px;font-size:1rem}
 button{padding:.6rem;border:0;border-radius:6px;background:#1f5f3a;color:#fff;font-size:1rem;cursor:pointer}.err{color:#a12;margin:0}.ok{color:#1f5f3a;margin:0}</style></head>
-<body><form method="post" action="/login"><img src="/foam-finger.svg" alt="" width="62" height="80" style="margin:auto">
+<body><form method="post" action="/login"><img src="/logo-128.png" alt="fieldpick" width="56" height="102" style="margin:auto">
 <h1>fieldpick</h1>${loggedOut ? `<p class="ok">You're logged out.</p>` : ""}${error ? `<p class="err">${error}</p>` : ""}
 <input type="password" name="password" placeholder="Password" autofocus required>
 <button type="submit">Enter</button></form></body></html>`;

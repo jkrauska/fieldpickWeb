@@ -104,7 +104,7 @@ export function App() {
   return (
     <div className="app">
       <header className="top">
-        <img src="/foam-finger.svg" alt="" className="logo" />
+        <img src="/logo-128.png" alt="fieldpick" className="logo" />
         <div className="brand">
           <h1>fieldpick</h1>
           <span>{season.name} · {season.teams.length} teams · {season.fields.length} fields · {slots.length} slots</span>
