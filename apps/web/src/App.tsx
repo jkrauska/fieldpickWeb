@@ -1,11 +1,12 @@
 import { generateSlots, parseSeason, validateSchedule, type Season } from "@fieldpick/core";
 import { DEFAULT_OPTIONS } from "@fieldpick/solver";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import fall2026 from "../../../fixtures/fall-2026.json";
 import { divisionColors } from "./colors.ts";
 import { ConstraintPanel } from "./ConstraintPanel.tsx";
 import { FieldGrid } from "./FieldGrid.tsx";
 import { Heatmap } from "./Heatmap.tsx";
+import { deleteRun, getRole, listRuns, loadRun, r2Cache, saveRun, type Role, type RunSummary } from "./api.ts";
 import { allBent, runPlan, type GroupState, type RunOptions } from "./orchestrate.ts";
 import { ScheduleTable } from "./ScheduleTable.tsx";
 
@@ -17,7 +18,7 @@ export function App() {
   const [run, setRun] = useState<RunOptions>({
     opts: DEFAULT_OPTIONS,
     timeLimitSeconds: 20,
-    raceWidth: 1,
+    raceWidth: 0, // auto
     maxWorkers: Math.max(2, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)),
   });
   const [groups, setGroups] = useState<GroupState[]>([]);
@@ -26,6 +27,32 @@ export function App() {
   const [tab, setTab] = useState<Tab>("Field grid");
   const [focusTeam, setFocusTeam] = useState<string | null>(null);
   const cancelRef = useRef<() => void>(undefined);
+  const [role, setRole] = useState<Role | null>(null);
+  const [runs, setRuns] = useState<RunSummary[]>([]);
+  const [runId, setRunId] = useState<string>("");
+  const [saveNote, setSaveNote] = useState("");
+  const readOnly = role !== "editor";
+
+  const openRun = async (id: string) => {
+    const saved = await loadRun(id);
+    if (!saved) return;
+    setSeason(parseSeason(saved.season));
+    setRun((r) => ({ ...r, ...saved.run, maxWorkers: r.maxWorkers }));
+    setGroups(saved.groups);
+    setElapsed(Math.round(saved.summary.wallMs / 1000));
+    setRunId(id);
+  };
+
+  // On load: who am I, and open the latest saved run so nobody waits for a solve.
+  useEffect(() => {
+    void (async () => {
+      setRole(await getRole());
+      const list = await listRuns(season.id);
+      setRuns(list);
+      if (list[0]?.id) await openRun(list[0].id);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const slots = useMemo(() => generateSlots(season), [season]);
   const colors = useMemo(() => divisionColors(season.divisions.map((d) => d.id)), [season.divisions]);
@@ -35,16 +62,44 @@ export function App() {
   const flagged = new Set([...(report?.violations ?? []), ...(report?.notes ?? [])].flatMap((v) => v.slotIds ?? []));
 
   const solve = async () => {
+    if (readOnly) return;
     setBusy(true);
+    setRunId("");
+    setSaveNote("");
     const t0 = performance.now();
     const tick = setInterval(() => setElapsed(Math.round((performance.now() - t0) / 1000)), 250);
-    const h = runPlan(season, run, setGroups);
+    const h = runPlan(season, { ...run, cache: r2Cache }, setGroups);
     cancelRef.current = h.cancel;
-    await h.done;
+    const final = await h.done;
     clearInterval(tick);
-    setElapsed(Math.round((performance.now() - t0) / 1000));
+    const wallMs = Math.round(performance.now() - t0);
+    setElapsed(Math.round(wallMs / 1000));
     setBusy(false);
+    // Save every completed run so viewers (and the next page load) see it without solving.
+    if (final.every((g) => g.state === "done")) {
+      const finalGames = final.flatMap((g) => g.best!.games);
+      const rep = validateSchedule(season, finalGames, slots);
+      const summary: RunSummary = {
+        seasonId: season.id,
+        games: finalGames.length,
+        violations: rep.violations.length,
+        bent: final.flatMap((g) => g.best?.bent ?? []).length,
+        optimalGroups: final.filter((g) => g.best?.status === "optimal").length,
+        totalGroups: final.length,
+        wallMs,
+      };
+      const { cache: _omit, ...runOpts } = { ...run, cache: undefined };
+      const id = await saveRun({ summary, season, run: runOpts, groups: final.map((g) => ({ ...g, attempts: [] })) });
+      if (id) {
+        setRunId(id);
+        setRuns(await listRuns(season.id));
+        setSaveNote("saved");
+      } else setSaveNote("not saved");
+    }
   };
+
+  const runLabel = (r: RunSummary) =>
+    `${new Date(`${r.createdAt}Z`).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · ${r.violations} issues · ${r.optimalGroups}/${r.totalGroups} optimal`;
 
   return (
     <div className="app">
@@ -55,11 +110,24 @@ export function App() {
           <span>{season.name} · {season.teams.length} teams · {season.fields.length} fields · {slots.length} slots</span>
         </div>
         <div className="actions">
-          {busy ? (
-            <button className="stop" onClick={() => cancelRef.current?.()}>Stop</button>
-          ) : (
-            <button className="go" onClick={solve}>▶ Solve season</button>
+          {role === "viewer" && <span className="viewonly" title="Signed in with the viewer password: you can browse saved schedules but not solve or change anything">👁 View only</span>}
+          {role === "editor" && <span className="editor">Editor</span>}
+          <select className="runs" value={runId} onChange={(e) => e.target.value && void openRun(e.target.value)} disabled={busy} title="Saved runs">
+            <option value="">{runs.length ? (runId ? "Saved runs" : "Unsaved run") : "No saved runs yet"}</option>
+            {runs.map((r) => (
+              <option key={r.id} value={r.id}>{runLabel(r)}</option>
+            ))}
+          </select>
+          {!readOnly && runId && (
+            <button className="mini" title="Delete this saved run" onClick={async () => { if (confirm("Delete this saved run?") && (await deleteRun(runId))) { setRuns(await listRuns(season.id)); setRunId(""); } }}>🗑</button>
           )}
+          {saveNote && <span className="hint">{saveNote}</span>}
+          {!readOnly &&
+            (busy ? (
+              <button className="stop" onClick={() => cancelRef.current?.()}>Stop</button>
+            ) : (
+              <button className="go" onClick={solve}>▶ Solve season</button>
+            ))}
           <a className="logout" href="/logout">Log out</a>
         </div>
       </header>
@@ -70,7 +138,7 @@ export function App() {
             <div key={i} className={`grp ${g.state} ${g.best?.mode === "elastic" ? "elastic" : ""}`} title={g.deps.length ? `waits for group ${g.deps.map((d) => d + 1).join(", ")}` : "no dependencies"}>
               <b>{g.divisions.join("+")}</b>
               <span>
-                {g.state === "running" ? `solving… ${g.attempts.length}/${run.raceWidth}` : g.state}
+                {g.state === "running" ? `solving… ${g.attempts.length}/${g.width ?? 1}${(g.width ?? 1) > 1 ? " seeds" : ""}` : g.best?.cached ? "cached" : g.state}
                 {g.best && ` · ${(g.best.ms / 1000).toFixed(1)}s · ${g.best.status}${g.best.mode === "elastic" ? ` · ${g.best.bent.length} bent` : ""}${g.best.objective !== undefined ? ` · obj ${Math.round(g.best.objective)}` : ""}`}
               </span>
             </div>
@@ -83,7 +151,7 @@ export function App() {
       )}
 
       <div className="body">
-        <ConstraintPanel season={season} setSeason={setSeason} run={run} setRun={setRun} bent={bent} colors={colors} />
+        <ConstraintPanel season={season} setSeason={setSeason} run={run} setRun={setRun} bent={bent} colors={colors} readOnly={readOnly || busy} />
         <main>
           <nav className="tabs">
             {TABS.map((t) => (

@@ -39,6 +39,12 @@ pnpm privacy              # PII/secret guard (also the pre-commit hook + CI)
   hard and falls back to elastic only when the hard model fails.
 - Keep slack vars bounded (a link row can be violated by at most 1). Unbounded slacks plus big
   penalties wreck the LP bound.
+- **Race width auto (default):** Fall 2026's dependency DAG has only two waves of 3 groups, so
+  most cores would sit idle. Auto race splits the worker pool across running groups (extra
+  seeds, best wins). At 20 s/group: violations 41 → 6, AA+MJ bends 9 → 2, wall 41 s → 62 s.
+- **Result cache:** proven-optimal group results are stored in R2 under
+  `groupCacheKey()` (a hash of everything that can change that group + `MODEL_VERSION`). **Bump
+  `MODEL_VERSION` in `packages/solver/src/cacheKey.ts` whenever the model or decoding changes.**
 - `mip_heuristic_effort` made no difference on AA+MJ at 20 s.
 - Elastic diagnoses at short time limits are noisy (AA+MJ bent 9 at 20 s). Give a failing
   group more time or a wider race before trusting the bent list.

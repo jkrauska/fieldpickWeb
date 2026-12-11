@@ -14,6 +14,8 @@ export interface GroupResult {
   rows: number;
   games: Game[];
   bent: Bent[];
+  /** Served from the result cache instead of solved. */
+  cached?: boolean;
 }
 
 export interface SolverRun {

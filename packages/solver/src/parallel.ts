@@ -1,4 +1,5 @@
 import { generateSlots, type Game, type Season } from "@fieldpick/core";
+import { groupCacheKey } from "./cacheKey.ts";
 import { groupDependencies } from "./plan.ts";
 import type { ModelOptions } from "./seasonModel.ts";
 import { resolvePlan, type GroupResult } from "./solveSeason.ts";
@@ -19,14 +20,27 @@ export interface GroupState {
   state: "waiting" | "running" | "done" | "failed" | "skipped";
   best?: GroupResult;
   attempts: GroupResult[];
+  /** Attempts launched for this group (race width actually used). */
+  width?: number;
+}
+
+/** Where proven-optimal group results are kept (R2 via the API in the browser). */
+export interface ResultCache {
+  get(key: string): Promise<GroupResult | null>;
+  put(key: string, result: GroupResult): Promise<void>;
 }
 
 export interface ParallelOptions {
   opts: ModelOptions;
   timeLimitSeconds: number;
-  /** Attempts per group with different seeds; hard beats elastic, then lowest objective. */
+  /**
+   * Attempts per group with different seeds; hard beats elastic, then lowest objective.
+   * 0 = auto: split the worker pool across the groups that are running, so cores left idle
+   * by the dependency waves race extra seeds instead.
+   */
   raceWidth: number;
   maxWorkers: number;
+  cache?: ResultCache;
 }
 
 /**
@@ -69,8 +83,20 @@ export function runParallel(
     const fixed = groups.flatMap((x) => (x.state === "done" ? x.best!.games : []));
     g.state = "running";
     emit();
+    const key = run.cache ? await groupCacheKey(season, g.divisions, fixed, run.opts) : "";
+    const hit = run.cache ? await run.cache.get(key).catch(() => null) : null;
+    if (hit) {
+      g.best = { ...hit, cached: true };
+      g.attempts = [g.best];
+      g.state = "done";
+      emit();
+      return finished[i]!.resolve();
+    }
+    const running = groups.filter((x) => x.state === "running").length;
+    const width = run.raceWidth > 0 ? run.raceWidth : Math.max(1, Math.floor(run.maxWorkers / Math.max(1, running)));
+    g.width = width;
     const attempts = await Promise.all(
-      Array.from({ length: run.raceWidth }, async (_, k) => {
+      Array.from({ length: width }, async (_, k) => {
         await acquire();
         try {
           if (cancelled) return undefined;
@@ -87,6 +113,8 @@ export function runParallel(
     ok.sort((a, b) => (a.mode === b.mode ? 0 : a.mode === "hard" ? -1 : 1) || (a.objective ?? Infinity) - (b.objective ?? Infinity));
     g.best = ok[0] ?? attempts.find(Boolean);
     g.state = ok.length ? "done" : "failed";
+    // Proven optimal = the same inputs can never do better, so never solve them again.
+    if (run.cache && g.best?.status === "optimal") await run.cache.put(key, g.best).catch(() => {});
     emit();
     finished[i]!.resolve();
   });

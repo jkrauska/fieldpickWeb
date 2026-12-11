@@ -115,3 +115,8 @@ footer { color: #889; font-size: 0.78rem; margin-top: 1.5rem; }
 
 @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .panel { position: static; max-height: none; } }
 .grp.done.elastic { border-color: #c53030; background: #fff5f5; }
+.viewonly { background: #fff4d6; color: #8a5a00; border: 1px solid #f0d58a; border-radius: 6px; padding: 0.4rem 0.7rem; font-weight: 600; }
+.editor { color: #1f5f3a; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.runs { padding: 0.4rem; border: 1px solid #cfd6cc; border-radius: 6px; max-width: 320px; background: #fff; }
+.panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.panel fieldset:disabled { opacity: 0.75; }

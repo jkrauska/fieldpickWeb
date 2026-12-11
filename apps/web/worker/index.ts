@@ -10,7 +10,12 @@ export interface Env {
    * sign-in. Set with `wrangler secret put SITE_PASSWORD`.
    */
   SITE_PASSWORD?: string;
+  /** Read-only password(s), comma-separated. Viewers can look at saved runs but not solve or save. */
+  VIEWER_PASSWORD?: string;
 }
+
+/** Interim site roles from the shared passwords (per-user league roles come later). */
+export type GateRole = "editor" | "viewer";
 
 const GATE_COOKIE = "fp_gate";
 const PUBLIC_PATHS = new Set([
@@ -23,9 +28,19 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The cookie holds a hash of the whole secret, so changing it logs everyone out. */
-const gateToken = (secret: string) => sha256(`fieldpick-gate:${secret}`);
-const passwords = (secret: string) => secret.split(",").map((p) => p.trim()).filter(Boolean);
+/** The cookie holds a hash of role + that role's whole secret, so changing a secret logs that role out. */
+const gateToken = (role: GateRole, secret: string) => sha256(`fieldpick-gate:${role}:${secret}`);
+const passwords = (secret = "") => secret.split(",").map((p) => p.trim()).filter(Boolean);
+const secretFor = (env: Env, role: GateRole) => (role === "editor" ? env.SITE_PASSWORD : env.VIEWER_PASSWORD);
+
+async function roleFromCookie(env: Env, cookie: string | undefined): Promise<GateRole | null> {
+  if (!cookie) return null;
+  for (const role of ["editor", "viewer"] as const) {
+    const secret = secretFor(env, role);
+    if (secret && cookie === (await gateToken(role, secret))) return role;
+  }
+  return null;
+}
 
 const LOGIN_PAGE = (error = "", loggedOut = false) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>fieldpick</title>
@@ -48,16 +63,18 @@ interface User {
   email: string;
 }
 
-type Vars = { user: User | null };
-const site = new Hono<{ Bindings: Env }>();
+type Vars = { user: User | null; role: GateRole };
+const site = new Hono<{ Bindings: Env; Variables: { role: GateRole } }>();
 const app = new Hono<{ Bindings: Env; Variables: Vars }>();
 
 // Password gate in front of everything (assets included) except the login form and logo.
 site.post("/login", async (c) => {
-  const pw = c.env.SITE_PASSWORD;
   const form = await c.req.parseBody();
-  if (!pw || typeof form.password !== "string" || !passwords(pw).includes(form.password)) return c.html(LOGIN_PAGE("Wrong password"), 401);
-  setCookie(c, GATE_COOKIE, await gateToken(pw), { httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+  const given = typeof form.password === "string" ? form.password : "";
+  // editor wins if a password is listed for both roles
+  const role = (["editor", "viewer"] as const).find((r) => passwords(secretFor(c.env, r)).includes(given));
+  if (!role) return c.html(LOGIN_PAGE("Wrong password"), 401);
+  setCookie(c, GATE_COOKIE, await gateToken(role, secretFor(c.env, role)!), { httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
   return c.redirect("/");
 });
 
@@ -68,11 +85,10 @@ site.get("/logout", (c) => {
 
 site.use("*", async (c, next) => {
   if (PUBLIC_PATHS.has(c.req.path)) return next();
-  const pw = c.env.SITE_PASSWORD;
-  if (!pw) return c.text("SITE_PASSWORD is not configured", 503);
-  if (getCookie(c, GATE_COOKIE) !== (await gateToken(pw))) {
-    return c.req.path.startsWith("/api/") ? c.json({ error: "locked" }, 401) : c.html(LOGIN_PAGE(), 401);
-  }
+  if (!c.env.SITE_PASSWORD) return c.text("SITE_PASSWORD is not configured", 503);
+  const role = await roleFromCookie(c.env, getCookie(c, GATE_COOKIE));
+  if (!role) return c.req.path.startsWith("/api/") ? c.json({ error: "locked" }, 401) : c.html(LOGIN_PAGE(), 401);
+  c.set("role", role);
   return next();
 });
 
@@ -120,8 +136,95 @@ app.get("/leagues/:league/seasons", async (c) => {
   return c.json(results);
 });
 
+/** Writes need the editor password; viewers get 403. */
+const editorOnly = async (c: { get: (k: "role") => GateRole; json: (b: unknown, s: 403) => Response }, next: () => Promise<void>) => {
+  if (c.get("role") !== "editor") return c.json({ error: "read-only (viewer)" }, 403);
+  await next();
+};
+
+app.get("/session", (c) => c.json({ role: c.get("role") }));
+
+// ---- Group cache: proven-optimal group results, keyed by a hash of everything solved ----
+const KEY = /^[0-9a-f]{64}$/;
+const MAX_BODY = 5 * 1024 * 1024;
+
+app.get("/cache/:key", async (c) => {
+  const key = c.req.param("key");
+  if (!KEY.test(key)) return c.json({ error: "bad key" }, 400);
+  const obj = await c.env.FILES.get(`cache/groups/${key}.json`);
+  if (!obj) return c.json({ error: "miss" }, 404);
+  return new Response(obj.body, { headers: { "content-type": "application/json" } });
+});
+
+app.put("/cache/:key", editorOnly, async (c) => {
+  const key = c.req.param("key");
+  if (!KEY.test(key)) return c.json({ error: "bad key" }, 400);
+  const body = await c.req.text();
+  if (body.length > MAX_BODY) return c.json({ error: "too large" }, 413);
+  const parsed = JSON.parse(body) as { status?: string };
+  if (parsed.status !== "optimal") return c.json({ error: "only proven-optimal results are cached" }, 422);
+  await c.env.FILES.put(`cache/groups/${key}.json`, body, { httpMetadata: { contentType: "application/json" } });
+  return c.json({ ok: true });
+});
+
+// ---- Saved runs: full schedules (R2) + a summary row (D1) ----
+interface RunSummary {
+  seasonId: string;
+  label?: string;
+  games: number;
+  violations: number;
+  bent: number;
+  optimalGroups: number;
+  totalGroups: number;
+  wallMs: number;
+}
+
+app.post("/runs", editorOnly, async (c) => {
+  const body = await c.req.text();
+  if (body.length > MAX_BODY) return c.json({ error: "too large" }, 413);
+  const run = JSON.parse(body) as { summary: RunSummary };
+  const s = run.summary;
+  if (!s || typeof s.seasonId !== "string" || !/^[\w-]{1,64}$/.test(s.seasonId)) return c.json({ error: "bad summary" }, 400);
+  const id = `${new Date().toISOString().replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}`;
+  const r2Key = `runs/${s.seasonId}/${id}.json`;
+  await c.env.FILES.put(r2Key, body, { httpMetadata: { contentType: "application/json" } });
+  await c.env.DB.prepare(
+    "INSERT INTO runs (id, season_id, label, games, violations, bent, optimal_groups, total_groups, wall_ms, r2_key) VALUES (?,?,?,?,?,?,?,?,?,?)",
+  )
+    .bind(id, s.seasonId, (s.label ?? "").slice(0, 120), s.games, s.violations, s.bent, s.optimalGroups, s.totalGroups, s.wallMs, r2Key)
+    .run();
+  return c.json({ id });
+});
+
+app.get("/runs", async (c) => {
+  const season = c.req.query("season") ?? "";
+  const { results } = await c.env.DB.prepare(
+    "SELECT id, season_id AS seasonId, label, games, violations, bent, optimal_groups AS optimalGroups, total_groups AS totalGroups, wall_ms AS wallMs, created_at AS createdAt FROM runs WHERE season_id = ? ORDER BY created_at DESC, id DESC LIMIT 25",
+  )
+    .bind(season)
+    .all();
+  return c.json(results);
+});
+
+app.get("/runs/:id", async (c) => {
+  const row = await c.env.DB.prepare("SELECT r2_key FROM runs WHERE id = ?").bind(c.req.param("id")).first<{ r2_key: string }>();
+  if (!row) return c.json({ error: "not found" }, 404);
+  const obj = await c.env.FILES.get(row.r2_key);
+  if (!obj) return c.json({ error: "missing payload" }, 404);
+  return new Response(obj.body, { headers: { "content-type": "application/json" } });
+});
+
+app.delete("/runs/:id", editorOnly, async (c) => {
+  const row = await c.env.DB.prepare("SELECT r2_key FROM runs WHERE id = ?").bind(c.req.param("id")).first<{ r2_key: string }>();
+  if (!row) return c.json({ error: "not found" }, 404);
+  await c.env.FILES.delete(row.r2_key);
+  await c.env.DB.prepare("DELETE FROM runs WHERE id = ?").bind(c.req.param("id")).run();
+  return c.json({ ok: true });
+});
+
 app.notFound((c) => c.json({ error: "not found" }, 404));
 
+// The API sub-app shares the request context, so it sees the gate's `role`.
 site.route("/api", app);
 // Everything else is the SPA, served from static assets once the gate has passed.
 site.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));

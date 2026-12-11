@@ -10,9 +10,11 @@ interface Props {
   setRun: (r: RunOptions) => void;
   bent: Bent[];
   colors: DivColors;
+  /** Viewer role (or a solve in progress): everything is shown but disabled. */
+  readOnly: boolean;
 }
 
-export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors }: Props) {
+export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors, readOnly }: Props) {
   const o = run.opts;
   const setOpt = <K extends keyof ModelOptions>(k: K, v: ModelOptions[K]) => setRun({ ...run, opts: { ...o, [k]: v } });
   const bentLinks = new Map(bent.filter((b) => b.kind === "link").map((b) => [b.index, b.amount]));
@@ -50,6 +52,7 @@ export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors }
 
   return (
     <aside className="panel">
+      <fieldset disabled={readOnly}>
       <h3>Rules</h3>
       {toggle("Home/away within 1", "homeAwayBalance", "Each team's home and away counts differ by at most one")}
       {toggle("Opponent balance", "opponentBalance", "Each pair meets an even number of times (round robin)")}
@@ -68,10 +71,10 @@ export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors }
         <input type="range" min={5} max={120} step={5} value={run.timeLimitSeconds} onChange={(e) => setRun({ ...run, timeLimitSeconds: Number(e.target.value) })} />
         <b>{run.timeLimitSeconds}s</b>
       </label>
-      <label className="slider" title="Parallel attempts per group with different random seeds; best wins">
+      <label className="slider" title="Parallel attempts per group with different random seeds; best wins. Auto uses the cores that groups waiting on shared coaches leave idle.">
         <span>Race width</span>
-        <input type="range" min={1} max={4} value={run.raceWidth} onChange={(e) => setRun({ ...run, raceWidth: Number(e.target.value) })} />
-        <b>×{run.raceWidth}</b>
+        <input type="range" min={0} max={4} value={run.raceWidth} onChange={(e) => setRun({ ...run, raceWidth: Number(e.target.value) })} />
+        <b>{run.raceWidth === 0 ? "auto" : `×${run.raceWidth}`}</b>
       </label>
       <label className="slider" title="Web Workers running HiGHS at once">
         <span>Workers</span>
@@ -128,6 +131,7 @@ export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors }
           </li>
         ))}
       </ul>
+      </fieldset>
     </aside>
   );
 }

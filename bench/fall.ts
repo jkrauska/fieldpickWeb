@@ -8,7 +8,7 @@ const season = parseSeason(fall);
 const t0 = performance.now();
 const groups = await solveSeasonParallel(season, {
   timeLimitSeconds: Number(process.argv[2] ?? 20),
-  raceWidth: Number(process.argv[3] ?? 1),
+  raceWidth: Number(process.argv[3] ?? 0),
 });
 for (const g of groups) {
   const b = g.best;

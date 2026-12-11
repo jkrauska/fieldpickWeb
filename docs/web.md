@@ -20,8 +20,38 @@ come with multi-tenancy (plan.md, phase 7). The tables already exist.
 
 ```bash
 wrangler secret put SITE_PASSWORD      # production
-echo 'SITE_PASSWORD=pw1,pw2' > apps/web/.dev.vars   # local (gitignored); comma-separated = several accepted passwords
+printf 'SITE_PASSWORD=pw1,pw2\nVIEWER_PASSWORD=pw3\n' > apps/web/.dev.vars   # local (gitignored); comma-separated lists
 ```
+
+### Roles
+
+| Password secret | Role | Can |
+|---|---|---|
+| `SITE_PASSWORD` | editor | solve, change constraints, save and delete runs, write the cache |
+| `VIEWER_PASSWORD` | viewer | browse saved runs: every view and the CSV download. The UI shows **👁 View only**, hides Solve, and greys out the constraint panel |
+
+Both secrets take comma-separated lists. `GET /api/session` returns the role. Every write
+endpoint checks it server-side (403 for viewers).
+
+## Saving results (R2 + D1)
+
+- **Group cache:** when a group is solved to *proven optimal*, its result goes to
+  `R2 cache/groups/<sha256>.json`. The key hashes everything that can change that group
+  (its divisions, teams, eligible slots, fields, the links/pins touching it, games fixed by
+  earlier groups, options, `MODEL_VERSION`). The next solve with the same inputs is
+  instant, and the progress chip says "cached". Time-limited results are never cached,
+  since another run could beat them.
+- **Saved runs:** every completed solve is saved. The full payload (season config as edited,
+  options, groups, games) goes to `R2 runs/<season>/<id>.json` and a summary row to D1
+  `runs` (migration `0002_runs.sql`). The app opens on the latest run, so nobody waits for
+  a solve. The **Saved runs** menu loads older ones, and editors can delete them.
+
+| Endpoint | Role |
+|---|---|
+| `GET /api/session` | any |
+| `GET /api/cache/:key`, `PUT` (optimal only) | any / editor |
+| `GET /api/runs?season=`, `GET /api/runs/:id` | any |
+| `POST /api/runs`, `DELETE /api/runs/:id` | editor |
 
 ## Solving in the browser
 
