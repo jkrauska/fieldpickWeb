@@ -3,6 +3,7 @@ import { DEFAULT_OPTIONS } from "@fieldpick/solver";
 import { useEffect, useMemo, useRef, useState } from "react";
 import fall2026 from "../../../fixtures/fall-2026.json";
 import { divisionColors } from "./colors.ts";
+import { DivChip, DivContext, DivToggles, type DivInfo } from "./Div.tsx";
 import { ConstraintPanel } from "./ConstraintPanel.tsx";
 import { FieldGrid } from "./FieldGrid.tsx";
 import { Heatmap } from "./Heatmap.tsx";
@@ -27,6 +28,7 @@ export function App() {
   const [elapsed, setElapsed] = useState(0);
   const [tab, setTab] = useState<Tab>("Field grid");
   const [focusTeam, setFocusTeam] = useState<string | null>(null);
+  const [shown, setShown] = useState<Set<string> | null>(null);
   const cancelRef = useRef<() => void>(undefined);
   const [role, setRole] = useState<Role | null>(null);
   const [runs, setRuns] = useState<RunSummary[]>([]);
@@ -57,6 +59,16 @@ export function App() {
 
   const slots = useMemo(() => generateSlots(season), [season]);
   const colors = useMemo(() => divisionColors(season.divisions.map((d) => d.id)), [season.divisions]);
+  const divIds = useMemo(() => season.divisions.map((d) => d.id), [season.divisions]);
+  const divInfo: DivInfo = useMemo(
+    () => ({
+      colors,
+      names: Object.fromEntries(season.divisions.map((d) => [d.id, d.name])),
+      teamDiv: new Map(season.teams.map((t) => [t.code, t.divisionId])),
+      shown: shown ?? new Set(divIds),
+    }),
+    [colors, season.divisions, season.teams, shown, divIds],
+  );
   const games = useMemo(() => groups.flatMap((g) => (g.state === "done" ? g.best!.games : [])), [groups]);
   const report = useMemo(() => (games.length ? validateSchedule(season, games, slots) : null), [season, games, slots]);
   const bent = allBent(groups);
@@ -103,6 +115,7 @@ export function App() {
     `${new Date(`${r.createdAt}Z`).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · ${r.violations} issues · ${r.optimalGroups}/${r.totalGroups} optimal`;
 
   return (
+    <DivContext.Provider value={divInfo}>
     <div className="app">
       <header className="top">
         <img src="/logo-128.png" alt="fieldpick" className="logo" />
@@ -137,7 +150,7 @@ export function App() {
         <div className="progress">
           {groups.map((g, i) => (
             <div key={i} className={`grp ${g.state} ${g.best?.mode === "elastic" ? "elastic" : ""} ${g.best?.cached ? "cached" : ""}`} title={`${g.best?.cached ? "Pulled from the result cache (R2): these exact inputs were already solved to proven optimal.\n" : ""}${g.deps.length ? `waits for group ${g.deps.map((d) => d + 1).join(", ")}` : "no dependencies"}`}>
-              <b>{g.divisions.join("+")}</b>
+              <b className="gdivs">{g.divisions.map((d) => <DivChip key={d} id={d} />)}</b>
               <span>
                 {g.state === "running"
                   ? `solving… ${g.attempts.length}/${g.width ?? 1}${(g.width ?? 1) > 1 ? " seeds" : ""}`
@@ -166,9 +179,7 @@ export function App() {
               </button>
             ))}
             <span className="legend">
-              {season.divisions.map((d) => (
-                <span key={d.id} className="chip" style={{ background: colors[d.id]?.solid, color: "#fff" }} title={d.name}>{d.id}</span>
-              ))}
+              <DivToggles ids={divIds} setShown={setShown} />
             </span>
           </nav>
           {tab === "Field grid" && <FieldGrid season={season} slots={slots} games={games} colors={colors} flagged={flagged} focusTeam={focusTeam} setFocusTeam={setFocusTeam} />}
@@ -215,7 +226,7 @@ export function App() {
                       <dt>Quality</dt><dd><span className={`q ${f.quality}`} /> {f.quality}</dd>
                       <dt>Slots</dt><dd>{fs.length}</dd>
                     </dl>
-                    <div>{[...byDiv].map(([d, n]) => <span key={d} className="chip" style={{ background: colors[d]?.soft, color: colors[d]?.solid }}>{d} {n}</span>)}</div>
+                    <div>{[...byDiv].map(([d, n]) => (d === "any" ? <span key={d} className="chip">any {n}</span> : <DivChip key={d} id={d}> {n}</DivChip>))}</div>
                   </div>
                 );
               })}
@@ -228,5 +239,6 @@ export function App() {
         </main>
       </div>
     </div>
+    </DivContext.Provider>
   );
 }

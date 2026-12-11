@@ -2,6 +2,7 @@ import { slotsForDivision, type Season, type Slot } from "@fieldpick/core";
 import type { Bent } from "@fieldpick/solver";
 import { useMemo, useState } from "react";
 import type { DivColors } from "./colors.ts";
+import { DivChip, TeamChip, useDivs } from "./Div.tsx";
 
 interface Props {
   season: Season;
@@ -16,7 +17,8 @@ const shortDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("
 
 /** One page that draws every constraint where it applies: capacity, slots, coach links, pins. */
 export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: Props) {
-  const [focusDiv, setFocusDiv] = useState<string | null>(null);
+  const { shown, names } = useDivs();
+  const all = shown.size === season.divisions.length;
   const [showWorkarounds, setShowWorkarounds] = useState(false);
   const bentLinks = new Map(bent.filter((b) => b.kind === "link").map((b) => [b.index, b.amount]));
   const bentPins = new Map(bent.filter((b) => b.kind === "pin").map((b) => [b.index, b.amount]));
@@ -28,7 +30,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
   // ---- 1. capacity: games each division needs vs slots it may use ----
   const capacity = useMemo(
     () =>
-      season.divisions.map((d) => {
+      season.divisions.filter((d) => shown.has(d.id)).map((d) => {
         const n = season.teams.filter((t) => t.divisionId === d.id).length;
         const need = Math.ceil((n * d.gamesPerTeam) / 2);
         const usable = slotsForDivision(slots, d.id);
@@ -39,7 +41,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
         const playable = [...perDate.values()].reduce((a, c) => a + Math.min(c, Math.floor(n / 2)), 0);
         return { d, n, need, usable: usable.length, exclusive, shared: usable.length - exclusive, playable };
       }),
-    [season.divisions, season.teams, slots],
+    [season.divisions, season.teams, slots, shown],
   );
   const capMax = Math.max(1, ...capacity.map((c) => Math.max(c.usable, c.need)));
 
@@ -59,13 +61,13 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
     const step = 100 / ds.length;
     return `linear-gradient(90deg,${ds.map((d, i) => `${colors[d]?.solid} ${i * step}% ${(i + 1) * step}%`).join(",")})`;
   };
-  const usableBy = (s: Slot) => !focusDiv || !s.divisions || s.divisions.includes(focusDiv);
+  const usableBy = (s: Slot) => all || !s.divisions || s.divisions.some((d) => shown.has(d));
 
   // ---- 3. coach-link graph: one column per division, in solve order ----
   const plan = season.solvePlan ?? season.divisions.map((d) => [d.id]);
-  const order = [...plan.flat(), ...season.divisions.map((d) => d.id).filter((id) => !plan.flat().includes(id))];
+  const order = [...plan.flat(), ...season.divisions.map((d) => d.id).filter((id) => !plan.flat().includes(id))].filter((d) => shown.has(d));
   const groupOf = new Map(plan.flatMap((g, i) => g.map((d) => [d, i] as const)));
-  const linked = [...new Set(season.links.flatMap((l) => [l.a, l.b]))];
+  const linked = [...new Set(season.links.flatMap((l) => [l.a, l.b]))].filter((t) => shown.has(teamDiv.get(t) ?? ""));
   const colW = 128;
   const rowH = 24;
   const top = 46;
@@ -82,18 +84,16 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
     !readOnly && setSeason({ ...season, links: season.links.map((l, j) => (j === i ? { ...l, relaxed: !l.relaxed } : l)) });
 
   // ---- 4. pins by date ----
-  const pins = season.pins.map((p, i) => ({ p, i })).filter(({ p }) => showWorkarounds || p.kind !== "workaround");
+  const pins = season.pins.map((p, i) => ({ p, i })).filter(({ p }) => (showWorkarounds || p.kind !== "workaround") && shown.has(teamDiv.get(p.team) ?? ""));
   const pinDates = [...new Set(pins.map(({ p }) => p.date ?? "any"))].sort((a, b) => (a === "any" ? 1 : b === "any" ? -1 : a.localeCompare(b)));
   const togglePin = (i: number) =>
     !readOnly && setSeason({ ...season, pins: season.pins.map((p, j) => (j === i ? { ...p, enabled: !p.enabled } : p)) });
-  const chip = (team: string) => (
-    <span className="chip" style={{ background: colors[teamDiv.get(team) ?? ""]?.soft, color: colors[teamDiv.get(team) ?? ""]?.solid }}>{team}</span>
-  );
+  const chip = (team: string) => <TeamChip team={team} />;
 
   return (
     <div className="seasonmap">
       <section>
-        <h3>Capacity <span className="hint">games each division needs against the slots it may use. Click a division to highlight its slots below.</span></h3>
+        <h3>Capacity <span className="hint">games each division needs against the slots it may use. Use the division toggles (top right) to focus on some.</span></h3>
         <div className="cap">
           {capacity.map((c) => {
             const short = c.playable < c.need;
@@ -101,13 +101,12 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
             const exact = !short && spare === 0;
             const tight = !short && spare > 0 && c.usable < c.need * 1.15;
             return (
-              <button
+              <div
                 key={c.d.id}
-                className={`caprow ${focusDiv === c.d.id ? "on" : ""}`}
-                onClick={() => setFocusDiv(focusDiv === c.d.id ? null : c.d.id)}
+                className="caprow"
                 title={`${c.d.name}: ${c.n} teams × ${c.d.gamesPerTeam} games = ${c.need} games.\n${c.usable} usable slots (${c.exclusive} only theirs, ${c.shared} shared with other divisions).\nAt most ${c.playable} playable (a team plays once a date).`}
               >
-                <span className="chip" style={{ background: colors[c.d.id]?.solid, color: "#fff" }}>{c.d.id}</span>
+                <DivChip id={c.d.id} title={`${c.d.name}: ${c.n} teams × ${c.d.gamesPerTeam} games`} />
                 <span className="bar">
                   <span style={{ width: `${(c.exclusive / capMax) * 100}%`, background: colors[c.d.id]?.solid }} />
                   <span style={{ width: `${(c.shared / capMax) * 100}%`, background: colors[c.d.id]?.soft, borderRight: `2px solid ${colors[c.d.id]?.solid}` }} />
@@ -117,7 +116,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
                   {c.need} games / {c.usable} slots
                   {short ? " · short!" : exact ? " · exact fit" : tight ? ` · +${spare} tight` : ` · +${spare} spare`}
                 </span>
-              </button>
+              </div>
             );
           })}
           <p className="hint">Solid = slots only this division may use, light = shared with other divisions, black tick = games needed. “Exact fit” means every slot handed out must be used; “short!” means even a perfect schedule can't fit (a team plays at most once a date).</p>
@@ -126,7 +125,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
 
       <section>
         <h3>
-          Field availability <span className="hint">each block is one start time; colour = which divisions may use it, hatched = any.{focusDiv && ` Showing ${focusDiv}.`}</span>
+          Field availability <span className="hint">each block is one start time; colour = which divisions may use it, hatched = any.{!all && ` Showing ${[...shown].join(", ")}.`}</span>
         </h3>
         <div className="avail" style={{ gridTemplateColumns: `minmax(150px,auto) repeat(${dates.length}, minmax(44px,1fr))` }}>
           <div />
@@ -160,6 +159,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
           <svg width={graphW} height={graphH} className="linkgraph">
             {plan.map((g, gi) => {
               const cols = g.map((d) => order.indexOf(d)).filter((c) => c >= 0);
+              if (!cols.length) return null;
               const x0 = 20 + Math.min(...cols) * colW + 4;
               return (
                 <g key={gi}>
@@ -169,7 +169,7 @@ export function SeasonMap({ season, setSeason, slots, colors, bent, readOnly }: 
               );
             })}
             {order.map((div, ci) => (
-              <text key={div} x={20 + ci * colW + colW / 2} y={32} textAnchor="middle" className="dlabel" fill={colors[div]?.solid}>{div}</text>
+              <text key={div} x={20 + ci * colW + colW / 2} y={32} textAnchor="middle" className="dlabel" fill={colors[div]?.solid}><title>{names[div] ?? div}</title>{div}</text>
             ))}
             {season.links.map((l, i) => {
               const a = pos.get(l.a);

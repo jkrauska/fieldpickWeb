@@ -33,6 +33,12 @@ printf 'SITE_PASSWORD=pw1,pw2\nVIEWER_PASSWORD=pw3\n' > apps/web/.dev.vars   # l
 Both secrets take comma-separated lists. `GET /api/session` returns the role. Every write
 endpoint checks it server-side (403 for viewers).
 
+### Divisions: one chip, one toggle bar
+
+`src/Div.tsx` draws every division the same way: a `DivChip` with its colour and short code, and the full name on hover. Teams use `TeamChip`, which has the division's light tint. The chip row at the top right (`DivToggles`) shows and hides divisions in **every** view (Field grid, Table and its CSV, Season map, Field balance). Click toggles one; ⌥-click or double-click shows only that one; **all** resets.
+
+**Field balance** is a single scrolling grid of every shown division. Each division has a grey header row of fair-share bands, team rows below it, and sticky field headers.
+
 ### Season map tab
 
 Every constraint, drawn where it applies (`src/SeasonMap.tsx`):

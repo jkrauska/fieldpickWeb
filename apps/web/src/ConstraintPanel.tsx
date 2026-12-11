@@ -1,6 +1,7 @@
 import type { Season } from "@fieldpick/core";
 import type { Bent, ModelOptions } from "@fieldpick/solver";
 import type { DivColors } from "./colors.ts";
+import { DivChip, TeamChip } from "./Div.tsx";
 import type { RunOptions } from "./orchestrate.ts";
 
 interface Props {
@@ -34,9 +35,7 @@ export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors, 
       <b>{o[k] as number}</b>
     </label>
   );
-  const chip = (team: string) => (
-    <span className="chip" style={{ background: colors[teamDiv.get(team) ?? ""]?.soft, color: colors[teamDiv.get(team) ?? ""]?.solid }}>{team}</span>
-  );
+  const chip = (team: string) => <TeamChip team={team} />;
 
   // merge group i with the one after it / split it apart
   const merge = (i: number) => {
@@ -88,7 +87,7 @@ export function ConstraintPanel({ season, setSeason, run, setRun, bent, colors, 
         {plan.map((g, i) => (
           <li key={g.join()}>
             {g.map((d) => (
-              <span key={d} className="chip" style={{ background: colors[d]?.solid, color: "#fff" }}>{d}</span>
+              <DivChip key={d} id={d} />
             ))}
             <span className="planbtns">
               {i < plan.length - 1 && <button className="mini" onClick={() => merge(i)} title="Solve together with the next group">⤓ merge</button>}

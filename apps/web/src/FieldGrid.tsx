@@ -1,6 +1,7 @@
 import { toMinutes, type Game, type Season, type Slot } from "@fieldpick/core";
 import { useMemo, useState } from "react";
 import type { DivColors } from "./colors.ts";
+import { useDivs } from "./Div.tsx";
 
 interface Props {
   season: Season;
@@ -20,7 +21,12 @@ export function FieldGrid({ season, slots, games, colors, flagged, focusTeam, se
   const [date, setDate] = useState(dates[0] ?? "");
   const divMin = new Map(season.divisions.map((d) => [d.id, d.gameMinutes]));
   const gameBySlot = new Map(games.map((g) => [g.slotId, g]));
-  const daySlots = slots.filter((s) => s.date === date);
+  const { shown } = useDivs();
+  const visible = (s: Slot) => {
+    const g = gameBySlot.get(s.id);
+    return g ? shown.has(g.divisionId) : !s.divisions || s.divisions.some((d) => shown.has(d));
+  };
+  const daySlots = slots.filter((s) => s.date === date && visible(s));
   const fields = season.fields.filter((f) => daySlots.some((s) => s.fieldId === f.id));
   const t0 = Math.min(...daySlots.map((s) => toMinutes(s.start)), 8 * 60);
   const t1 = Math.max(...daySlots.map((s) => toMinutes(s.start) + Math.max(...(s.divisions ?? ["x"]).map((d) => divMin.get(d) ?? 180))), 18 * 60);

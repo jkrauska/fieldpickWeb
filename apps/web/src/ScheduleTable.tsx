@@ -1,6 +1,7 @@
 import { fromMinutes, toMinutes, type Game, type Season, type Slot } from "@fieldpick/core";
 import { useMemo, useState } from "react";
 import type { DivColors } from "./colors.ts";
+import { DivChip, useDivs } from "./Div.tsx";
 
 interface Row {
   date: string;
@@ -26,7 +27,7 @@ const COLS: [Key, string][] = [
 
 export function ScheduleTable({ season, slots, games, colors, flagged }: { season: Season; slots: Slot[]; games: Game[]; colors: DivColors; flagged: Set<string> }) {
   const [sort, setSort] = useState<{ key: Key; dir: 1 | -1 }>({ key: "date", dir: 1 });
-  const [div, setDiv] = useState("");
+  const { shown } = useDivs();
   const [q, setQ] = useState("");
   const slotById = new Map(slots.map((s) => [s.id, s]));
   const field = new Map(season.fields.map((f) => [f.id, `${f.location} – ${f.name}`]));
@@ -48,9 +49,9 @@ export function ScheduleTable({ season, slots, games, colors, flagged }: { seaso
     });
     const needle = q.trim().toLowerCase();
     return out
-      .filter((r) => (!div || r.division === div) && (!needle || Object.values(r).some((v) => v.toLowerCase().includes(needle))))
+      .filter((r) => shown.has(r.division) && (!needle || Object.values(r).some((v) => v.toLowerCase().includes(needle))))
       .sort((a, b) => sort.dir * (a[sort.key].localeCompare(b[sort.key]) || a.date.localeCompare(b.date) || a.start.localeCompare(b.start)));
-  }, [games, div, q, sort]);
+  }, [games, shown, q, sort]);
 
   const csv = () => {
     // SportsConnect-style upload columns (see jkrauska/fieldpick sportsConnect.csv)
@@ -63,19 +64,13 @@ export function ScheduleTable({ season, slots, games, colors, flagged }: { seaso
     });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
-    a.download = `${season.id}${div ? `-${div}` : ""}.csv`;
+    a.download = `${season.id}${shown.size < season.divisions.length ? `-${[...shown].join("-")}` : ""}.csv`;
     a.click();
   };
 
   return (
     <div>
       <div className="tools">
-        <select value={div} onChange={(e) => setDiv(e.target.value)}>
-          <option value="">All divisions</option>
-          {season.divisions.map((d) => (
-            <option key={d.id} value={d.id}>{d.name}</option>
-          ))}
-        </select>
         <input placeholder="Filter (team, field, date…)" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="hint">{rows.length} games</span>
         <button onClick={csv} disabled={!rows.length}>Download CSV</button>
@@ -100,7 +95,7 @@ export function ScheduleTable({ season, slots, games, colors, flagged }: { seaso
                 <td>{r.start}</td>
                 <td>{r.end}</td>
                 <td>{r.field}</td>
-                <td><span className="chip" style={{ background: colors[r.division]?.solid, color: "#fff" }}>{r.division}</span></td>
+                <td><DivChip id={r.division} /></td>
                 <td>{r.home}</td>
                 <td>{r.away}</td>
               </tr>
